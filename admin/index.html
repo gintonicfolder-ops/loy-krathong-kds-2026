@@ -432,7 +432,7 @@ $('#ifile').addEventListener('change',async e=>{
   try{$('#icodes').value=await f.text();prev()}catch(err){$('#imsg').textContent='อ่านไฟล์ไม่สำเร็จ'}});
 $('#iclear').onclick=()=>{$('#icodes').value='';$('#ifile').value='';$('#imsg').textContent='';$('#ires').hidden=true;prev()};
 $('#iimp').onclick=async()=>{
-  const list=AN.valid.slice();if(!list.length)return;const msg=$('#imsg');msg.textContent='';
+  const list=AN.valid.map(x=>x.name);if(!list.length)return;const msg=$('#imsg');msg.textContent='';
   const yes=await ask('นำเข้ารายชื่อผู้โหวต?',`<p>จะนำเข้า <b>${nf(list.length)}</b> ชื่อ (เพิ่มเฉพาะชื่อใหม่ ไม่แก้ชื่อที่มีอยู่)</p><p style="margin-top:8px;opacity:.8">การนำเข้า <b>ไม่เปิดระบบโหวต</b></p>`,'นำเข้า');
   if(!yes)return;
   const b=$('#iimp');b.disabled=true;const agg={inserted:0,already:0,invalid:0,sample:[]};let sent=0;
