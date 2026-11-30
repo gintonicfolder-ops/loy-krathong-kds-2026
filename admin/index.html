@@ -79,7 +79,7 @@ dialog::backdrop{background:rgba(5,8,18,.8);backdrop-filter:blur(5px)}
 .dlgrow{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
 #toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:30;background:rgba(11,16,32,.95);border:1px solid rgba(215,182,106,.4);color:var(--cl);padding:10px 20px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .4s;max-width:90vw;text-align:center}
 #toast.on{opacity:1}
-/* ROYAL CONTEST */
+/* การประกวด */
 .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
 .cc{display:flex;gap:12px;background:linear-gradient(160deg,rgba(21,28,50,.85),rgba(11,16,32,.8));border:1px solid rgba(215,182,106,.18);border-radius:16px;padding:12px}
 .cc.off{opacity:.65}
@@ -154,7 +154,7 @@ input[type=checkbox]{width:auto;accent-color:var(--gold)}
     <div class="tabs" role="tablist">
       <button type="button" role="tab" id="tabK" aria-selected="true" aria-controls="pK">กระทงและคำอธิษฐาน</button>
       <button type="button" role="tab" id="tabS" aria-selected="false" aria-controls="pS">นำเข้ารายชื่อผู้โหวต</button>
-      <button type="button" role="tab" id="tabC" aria-selected="false" aria-controls="pC">ROYAL CONTEST</button>
+      <button type="button" role="tab" id="tabC" aria-selected="false" aria-controls="pC">การประกวด</button>
     </div>
 
     <div id="pK" role="tabpanel" aria-labelledby="tabK">
@@ -449,7 +449,7 @@ $('#iimp').onclick=async()=>{
   }catch(e){msg.className='msg';if(e&&e.handled)return;if(e&&e.message==='session_expired'){onFail(e);return}msg.textContent=(e instanceof TypeError?netMsg(e):e.message)+(sent?` — นำเข้าไปแล้ว ${nf(sent)} ชื่อก่อนหน้านี้ (ทำซ้ำได้อย่างปลอดภัย)`:'')}
   finally{b.disabled=!AN.valid.length}};
 
-/* ---------- ROYAL CONTEST (ผู้เข้าประกวด) ----------
+/* ---------- การประกวด (ผู้เข้าประกวด) ----------
    ข้อมูลอยู่ในตาราง contestants เดิม ผ่าน RPC admin_list/save/delete/restore_contestant (ตรวจ is_contest_admin ในฐานข้อมูล)
    รูปเก็บใน Supabase Storage bucket "contestant-photos" (อ่านสาธิต / เขียนได้เฉพาะแอดมิน) — ไม่แตะ votes / contest_settings */
 const CAT={nn:'ประเภท NN',nt:'ประเภท NT',tk:'ประเภท TK'};   /* ← รหัสประเภทตามฐานข้อมูล: แก้ชื่อที่แสดงได้ที่นี่ที่เดียว */
