@@ -230,6 +230,7 @@ body[data-th=day] .lp{filter:brightness(1.35)}
 #cats .card .more{color:var(--gold);opacity:1;margin-top:6px}#cats .card .vs{justify-self:start}
 #cats .card.on{background:linear-gradient(160deg,rgba(215,182,106,.16),rgba(11,16,32,.85));box-shadow:0 0 0 1px var(--gold),0 0 30px rgba(215,182,106,.18)}
 @media(min-width:720px){#cats{grid-template-columns:repeat(3,1fr)}#cats .card{grid-template-columns:1fr;text-align:center;padding:22px}#cats .card svg{grid-row:auto;margin:0 auto 10px;width:54px;height:54px}#cats .card>*:not(svg){grid-column:1}#cats .card .vs{justify-self:center}}
+@media(min-width:720px){#cats{grid-template-columns:repeat(2,calc((100% - 24px)/3));justify-content:center}}/* เหลือ 2 เวที (NN, TK): คงความกว้างการ์ดเท่าเดิม (เดิมเป็น 3 คอลัมน์) และจัดกึ่งกลาง */
 #gt{margin:30px 0 16px;font-size:clamp(19px,5vw,26px);text-align:center;display:flex;align-items:center;justify-content:center;gap:14px}
 #gt:before,#gt:after{content:"";height:1px;flex:1;max-width:70px;background:linear-gradient(90deg,transparent,var(--gold))}#gt:after{transform:scaleX(-1)}
 #grid{gap:12px;grid-template-columns:repeat(2,1fr)}
@@ -323,7 +324,10 @@ const Z=(a,b)=>a+Math.random()*(b-a);
 /* ---------- data (shape mirrors future Supabase tables) ---------- */
 const CATS=[
  {id:'nn',en:'NANG NOPPHAMAT',th:'นางนพมาศ',d:'ความงามอย่างไทย ความสง่า และบุคลิกภาพ',icon:'<circle cx="27" cy="27" r="9"/><path d="M27 6v8M27 40v8M6 27h8M40 27h8M12 12l6 6M36 36l6 6M42 12l-6 6M18 36l-6 6"/>'},
- {id:'nt',en:'NANG NOPPHAMAT — TRANSFORMED',th:'นางนพมาศจำแลง',d:'การสร้างสรรค์ตัวตนใหม่ผ่านเครื่องแต่งกายและแนวคิด',icon:'<path d="M27 6c10 8 14 18 0 42C13 24 17 14 27 6z"/><path d="M27 18v24"/>'},
+/* เวที NT (นางนพมาศจำแลง) ยกเลิกการโหวตแล้ว: ถอดออกจากรายการเวทีของผู้โหวต (หน้าเว็บ + ตารางคะแนน + ผลการประกวด) และฐานข้อมูลบล็อกการโหวต NT ด้วย trigger
+   จะเปิดกลับ: คืนบรรทัดนี้เข้า CATS แล้วเปิด contest_category_voting ใน SQL (ดูไฟล์ migration)
+{id:'nt',en:'NANG NOPPHAMAT — TRANSFORMED',th:'นางนพมาศจำแลง',d:'การสร้างสรรค์ตัวตนใหม่ผ่านเครื่องแต่งกายและแนวคิด',icon:'<path d="M27 6c10 8 14 18 0 42C13 24 17 14 27 6z"/><path d="M27 18v24"/>'}
+*/
  {id:'tk',en:'THEPABUT KOSA',th:'เทพบุตรโกศา',d:'เสน่ห์ ความมั่นใจ และคุณลักษณะผู้นำ',icon:'<path d="M8 38l6-20 13 10 13-10 6 20z"/><path d="M8 44h38"/>'}];
 let CON=[];/* loaded from the database (get_contestants); no placeholder contestants in this file */
 let selCat='nn';
@@ -486,9 +490,10 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)krSync()})
 // Browser-side state is for display only: the server decides eligibility, duplicates and totals on every request.
 let revealed=0,_ws='';
 const V={cfg:null,tally:null,me:null,mine:{},busy:false,offline:false,barMsg:'',draft:{code:'',pin:''},open:null,confirm:0};
-const ERR={invalid_credentials:'ไม่พบรหัสนักเรียนนี้ หรือรหัสผ่านไม่ถูกต้อง',locked:'กรอกรหัสผ่านผิดหลายครั้ง กรุณาลองใหม่ใน 15 นาที',voting_closed:'ขณะนี้ปิดรับโหวต',already_voted:'คุณโหวตเวทีนี้ไปแล้ว ไม่สามารถโหวตซ้ำได้',invalid_contestant:'ผู้เข้าประกวดไม่ถูกต้อง',contestant_closed:'ผู้เข้าประกวดคนนี้ปิดรับโหวตแล้ว'};
+const ERR={invalid_credentials:'ไม่พบรหัสนักเรียนนี้ หรือรหัสผ่านไม่ถูกต้อง',locked:'กรอกรหัสผ่านผิดหลายครั้ง กรุณาลองใหม่ใน 15 นาที',voting_closed:'ขณะนี้ปิดรับโหวต',already_voted:'คุณโหวตเวทีนี้ไปแล้ว ไม่สามารถโหวตซ้ำได้',invalid_contestant:'ผู้เข้าประกวดไม่ถูกต้อง',contestant_closed:'ผู้เข้าประกวดคนนี้ปิดรับโหวตแล้ว',category_closed:'เวทีนี้ปิดรับโหวตแล้ว'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tv=id=>(V.tally&&V.tally[id])||0,pad=n=>String(n).padStart(2,'0');
+const isCat=k=>CATS.some(c=>c.id===k),onlyCats=m=>Object.fromEntries(Object.entries(m&&typeof m==='object'?m:{}).filter(([k])=>isCat(k)));
 function photoURL(p){return p.photo?VOTE_API.url.replace(/\/+$/,'')+'/storage/v1/object/public/contestant-photos/'+encodeURI(p.photo):''}
 function portIn(p){return p.photo?`<img src="${esc(photoURL(p))}" alt="${esc(p.name)}" style="width:100%;height:100%;object-fit:cover;display:block">`:esc((p.name||'?')[0]||'?')}
 function stageBadge(id){if(!V.me)return'';const m=V.mine[id];if(!m)return'<span class="vs">ยังไม่ได้โหวต</span>';const p=CON.find(x=>x.id===m);return`<span class="vs done">โหวตแล้ว${p?' · NO. '+pad(p.no):''}</span>`}
@@ -516,10 +521,10 @@ const pill=()=>{const c=V.cfg&&!V.cfg.voting_open;return`<span class="vpill${c?'
 function vbar(){const el=$('#vbar');
  if(!VOTE_READY){el.innerHTML='<div class="who"><b>ระบบโหวตยังไม่เปิดใช้งาน</b></div><small class="note">ยังไม่ได้เชื่อมต่อฐานข้อมูลโหวตของงาน จึงดูผู้เข้าประกวดได้อย่างเดียว</small>';return}
  if(!V.cfg){el.innerHTML=`<div class="who"><b>${V.offline?'เชื่อมต่อระบบโหวตไม่ได้':'กำลังเชื่อมต่อระบบโหวต…'}</b></div>`+(V.offline?'<button class="btn ghost" id="vretry" type="button">ลองอีกครั้ง</button>':'');return}
- const closed=!V.cfg.voting_open;
- if(V.me){const n=Object.keys(V.mine).length;
-  el.innerHTML=`${pill()}<div class="who">รหัสนักเรียน <b>${esc(V.me.code)}</b> · โหวตแล้ว ${n}/3 เวที</div><div class="bar"><i style="width:${n/3*100}%"></i></div><div class="tiles">${CATS.map(c=>`<span class="tile${V.mine[c.id]?' on':''}"><b>${c.th}</b><em>${V.mine[c.id]?'✓ โหวตแล้ว':'ยังไม่ได้โหวต'}</em></span>`).join('')}</div>${closed?'<small class="note">ขณะนี้ปิดรับโหวต ยังดูคะแนนได้ด้านล่าง</small>':n===3?'<small class="note">คุณโหวตครบทั้ง 3 เวทีแล้ว ไม่สามารถโหวตเพิ่มได้ แต่ยังดูคะแนนได้ด้านล่าง</small>':''}<div style="margin-top:12px"><button class="btn ghost" id="vout" type="button" style="padding:8px 22px">ออกจากระบบ</button></div>`;return}
- el.innerHTML=`${pill()}<div class="who"><b>โหวต ROYAL CONTEST</b><br><span style="opacity:.75;font-size:13px">ใช้รหัสนักเรียน 1 รหัส โหวตได้ครบทั้ง 3 เวที เวทีละ 1 คน</span></div><div class="row"><div><label for="vcode">รหัสนักเรียน</label><input id="vcode" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="32" placeholder="รหัสนักเรียนของคุณ" value="${esc(V.draft.code)}"></div>${V.cfg.require_pin?`<div><label for="vpin">รหัสผ่าน</label><input id="vpin" type="password" autocomplete="off" maxlength="64" value="${esc(V.draft.pin)}"></div>`:''}<button class="btn" id="vgo" type="button"${V.busy?' disabled':''}>${V.busy?'กำลังตรวจสอบ…':'ยืนยันสิทธิ์'}</button></div>${closed?'<small class="note">ขณะนี้ปิดรับโหวต ยังดูคะแนนได้ด้านล่าง</small>':''}<div class="msg" id="vbm">${esc(V.barMsg)}</div>`}
+ const closed=!V.cfg.voting_open,N=CATS.length;
+ if(V.me){const n=CATS.filter(c=>V.mine[c.id]).length;
+  el.innerHTML=`${pill()}<div class="who">รหัสนักเรียน <b>${esc(V.me.code)}</b> · โหวตแล้ว ${n}/${N} เวที</div><div class="bar"><i style="width:${n/N*100}%"></i></div><div class="tiles" style="grid-template-columns:repeat(${N},1fr)">${CATS.map(c=>`<span class="tile${V.mine[c.id]?' on':''}"><b>${c.th}</b><em>${V.mine[c.id]?'✓ โหวตแล้ว':'ยังไม่ได้โหวต'}</em></span>`).join('')}</div>${closed?'<small class="note">ขณะนี้ปิดรับโหวต ยังดูคะแนนได้ด้านล่าง</small>':n===N?'<small class="note">คุณโหวตครบทั้ง '+N+' เวทีแล้ว ไม่สามารถโหวตเพิ่มได้ แต่ยังดูคะแนนได้ด้านล่าง</small>':''}<div style="margin-top:12px"><button class="btn ghost" id="vout" type="button" style="padding:8px 22px">ออกจากระบบ</button></div>`;return}
+ el.innerHTML=`${pill()}<div class="who"><b>โหวต ROYAL CONTEST</b><br><span style="opacity:.75;font-size:13px">ใช้รหัสนักเรียน 1 รหัส โหวตได้ครบทั้ง ${CATS.length} เวที เวทีละ 1 คน</span></div><div class="row"><div><label for="vcode">รหัสนักเรียน</label><input id="vcode" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="32" placeholder="รหัสนักเรียนของคุณ" value="${esc(V.draft.code)}"></div>${V.cfg.require_pin?`<div><label for="vpin">รหัสผ่าน</label><input id="vpin" type="password" autocomplete="off" maxlength="64" value="${esc(V.draft.pin)}"></div>`:''}<button class="btn" id="vgo" type="button"${V.busy?' disabled':''}>${V.busy?'กำลังตรวจสอบ…':'ยืนยันสิทธิ์'}</button></div>${closed?'<small class="note">ขณะนี้ปิดรับโหวต ยังดูคะแนนได้ด้านล่าง</small>':''}<div class="msg" id="vbm">${esc(V.barMsg)}</div>`}
 let _sig='';
 function paint(force){const s=JSON.stringify([VOTE_READY,V.cfg,V.me&&V.me.code,V.mine,V.busy,V.barMsg,V.offline&&!V.cfg,CON]);
  if(force||s!==_sig){_sig=s;vbar();renderCats();gallery()}
@@ -527,7 +532,7 @@ function paint(force){const s=JSON.stringify([VOTE_READY,V.cfg,V.me&&V.me.code,V
 async function sync(){
  if(!VOTE_READY){paint(1);return}
  try{const [c,t,k]=await Promise.all([rpc('get_contest_config'),rpc('get_results'),rpc('get_contestants')]);
-  V.cfg=c;V.tally=Object.fromEntries(t.map(r=>[r.contestant_id,r.votes]));CON=(Array.isArray(k)?k:[]).map(r=>({id:r.id,no:r.number,cat:r.category,name:String(r.name||''),nick:r.nickname||'',cls:r.class_name||'',bio:r.bio||'',insp:r.insp||'',extra:r.extra||'',introText:r.intro_text||'',introUrl:r.intro_url||'',photo:r.photo_path||'',enabled:r.voting_enabled!==false}));V.offline=false}
+  V.cfg=c;V.tally=Object.fromEntries(t.map(r=>[r.contestant_id,r.votes]));CON=(Array.isArray(k)?k:[]).filter(r=>isCat(r.category)).map(r=>({id:r.id,no:r.number,cat:r.category,name:String(r.name||''),nick:r.nickname||'',cls:r.class_name||'',bio:r.bio||'',insp:r.insp||'',extra:r.extra||'',introText:r.intro_text||'',introUrl:r.intro_url||'',photo:r.photo_path||'',enabled:r.voting_enabled!==false}));V.offline=false}
  catch(e){V.offline=true}
  paint()}
 async function signIn(){
@@ -536,18 +541,18 @@ async function signIn(){
  if(!code){V.barMsg='กรอกรหัสนักเรียน';paint();return}
  V.busy=true;V.barMsg='';paint();
  try{const j=await rpc('get_my_votes',{p_student_code:code,p_pin:pin||null});
-  if(j.ok){V.me={code,pin};V.mine=j.votes||{};V.draft.pin='';V.barMsg=''}
+  if(j.ok){V.me={code,pin};V.mine=onlyCats(j.votes);V.draft.pin='';V.barMsg=''}
   else V.barMsg=ERR[j.error]||'ยืนยันรหัสไม่สำเร็จ'}
  catch(e){V.barMsg='เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ กรุณาลองอีกครั้ง'}
  V.busy=false;paint()}
 async function doVote(p){
  if(V.busy||!V.me)return;V.busy=true;setVmsg('');voteBtn();
  try{const j=await rpc('cast_vote',{p_student_code:V.me.code,p_pin:V.me.pin||null,p_category:p.cat,p_contestant_id:p.id});
-  if(j.votes)V.mine=j.votes;
+  if(j.votes)V.mine=onlyCats(j.votes);
   if(j.ok){setVmsg('บันทึกการโหวตแล้ว ขอบคุณที่ร่วมโหวต',1);sfx('success')}
   else{setVmsg(ERR[j.error]||'บันทึกการโหวตไม่สำเร็จ',0);
    if(j.error==='invalid_credentials'||j.error==='locked'){V.me=null;V.mine={};V.barMsg=ERR[j.error]}}}
- catch(e){setVmsg('เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ การโหวตยังไม่ถูกบันทึก กรุณาลองอีกครั้ง',0)}
+ catch(e){setVmsg(e&&e.message==='category_closed'?ERR.category_closed:'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ การโหวตยังไม่ถูกบันทึก กรุณาลองอีกครั้ง',0)}
  V.busy=false;V.confirm=0;await sync()}
 $('#vbar').onclick=e=>{const t=e.target.closest('button');if(!t)return;
  if(t.id==='vgo')signIn();else if(t.id==='vout'){V.me=null;V.mine={};V.barMsg='';paint()}else if(t.id==='vretry')sync()};
