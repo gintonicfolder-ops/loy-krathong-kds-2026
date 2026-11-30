@@ -99,75 +99,6 @@ dialog::backdrop{background:rgba(5,8,18,.8);backdrop-filter:blur(5px)}
 .panel .chk{display:flex;gap:8px;align-items:center;margin-top:16px;font-size:14px;letter-spacing:0;color:var(--moon)}
 input[type=checkbox]{width:auto;accent-color:var(--gold)}
 #dC .panel{max-width:560px;max-height:calc(100dvh - 32px);overflow:auto}
-/* ROYAL CONTEST sub-menu (แยกจากเมนูหลัก) */
-.subnav{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 16px;padding:10px 12px;border:1px solid rgba(215,182,106,.22);border-radius:16px;background:rgba(122,26,34,.16)}
-.subhd{font-family:var(--serif);font-size:11px;letter-spacing:.2em;color:var(--gold);padding:0 8px 0 4px;margin-right:2px;border-right:1px solid rgba(215,182,106,.3)}
-.subnav button{font:inherit;font-size:13px;color:var(--moon);background:none;border:1px solid rgba(217,210,195,.25);border-radius:99px;padding:6px 14px;cursor:pointer;transition:.3s;display:inline-flex;align-items:center;gap:6px}
-.subnav button:hover:not([disabled]){border-color:var(--gold);color:var(--cl)}
-.subnav button[aria-selected=true]{border-color:var(--gold);background:rgba(215,182,106,.14);color:var(--cl)}
-.subnav button[disabled]{opacity:.5;cursor:not-allowed;border-style:dashed}
-.subnav button em{font-style:normal;font-size:10px;letter-spacing:.06em;opacity:.8;border:1px solid rgba(217,210,195,.3);border-radius:99px;padding:0 7px}
-@media(max-width:560px){.subnav{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin}.subnav button,.subhd{flex:0 0 auto;white-space:nowrap}}
-/* voting status badge (แถบสถานะโหวต) */
-#vstrip{align-items:center;gap:10px 14px;opacity:1;font-size:14px}
-#vstrip .vlabel{opacity:.8;letter-spacing:.04em}
-.vbadge{display:inline-flex;align-items:center;gap:9px;padding:5px 16px 5px 13px;border-radius:99px;border:1px solid;font-size:14px;font-weight:500;letter-spacing:.03em;line-height:1.5}
-.vbadge i{width:10px;height:10px;border-radius:50%;flex:0 0 auto;background:currentColor;box-shadow:0 0 0 3px rgba(255,255,255,.07),0 0 10px currentColor}
-.vbadge.on{color:#9be7b5;background:rgba(46,160,90,.18);border-color:rgba(111,207,151,.6)}
-.vbadge.off{color:#f3a6a2;background:rgba(201,64,60,.18);border-color:rgba(232,130,126,.6)}
-.vbadge.on i{animation:vpulse 2.4s ease-in-out infinite}
-@keyframes vpulse{50%{box-shadow:0 0 0 3px rgba(255,255,255,.07),0 0 3px currentColor}}
-/* VOTE SCORES */
-.vsel{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
-.vsel button{font:inherit;color:var(--moon);text-align:left;background:rgba(11,16,32,.35);border:1px solid rgba(217,210,195,.25);border-radius:14px;padding:11px 14px;cursor:pointer;transition:.3s;display:flex;flex-direction:column;gap:2px;min-width:0}
-.vsel button:hover{border-color:var(--gold)}
-.vsel button[aria-pressed=true]{border-color:var(--gold);background:rgba(215,182,106,.12)}
-.vsel b{font:400 18px var(--serif);letter-spacing:.1em;color:var(--cl)}
-.vsel span{font-size:13px;overflow-wrap:anywhere}.vsel small{font-size:12px;opacity:.7}
-.vtw{overflow-x:auto;border:1px solid rgba(215,182,106,.18);border-radius:14px}
-table.vt{width:100%;border-collapse:collapse;font-size:14px;min-width:520px}
-.vt th{font:400 11px var(--sans);letter-spacing:.1em;color:var(--gold);text-align:left;padding:10px 12px;white-space:nowrap}
-.vt td{padding:10px 12px;border-top:1px solid rgba(217,210,195,.12);vertical-align:middle}
-.vt .n{text-align:right;white-space:nowrap}.vt th.n{text-align:right}
-.vt .rk{font:400 18px var(--serif);color:var(--cl);white-space:nowrap}
-.vt .rk .chip{font:300 11px var(--sans);margin-left:4px;vertical-align:middle}
-.vt .nm b{color:var(--cl);font-weight:500;overflow-wrap:anywhere}
-.vt .sm{display:none;font-size:12px;opacity:.7}
-.pbar{height:6px;min-width:70px;border-radius:99px;background:rgba(217,210,195,.15);margin-top:5px;overflow:hidden}
-.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--cl));border-radius:inherit}
-@media(max-width:560px){.vt .hm{display:none}.vt .sm{display:block}table.vt{min-width:420px}}
-/* DASHBOARD */
-.dhead{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:flex-end;margin-bottom:6px}
-.dhead h3{font-size:clamp(24px,4.5vw,32px)}
-.dacct{display:flex;flex-direction:column;gap:3px;align-items:flex-end;text-align:right;min-width:0;max-width:100%}
-.dacct b{font-weight:400;color:var(--cl);overflow-wrap:anywhere;font-size:14px}
-.dsec{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:26px 0 12px}
-.dsec h3{font-size:18px}
-.dov{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
-.dstat{border:1px solid rgba(215,182,106,.18);border-radius:16px;padding:14px 16px;background:rgba(11,16,32,.35);min-width:0}
-.dstat .no{display:block;font-size:11px}
-.dstat b{display:block;font:400 28px var(--serif);color:var(--cl);margin:2px 0;overflow-wrap:anywhere}
-.dstat b.t{font-size:20px}
-.dstat small{display:block;font-size:12px;opacity:.7;line-height:1.5}
-.dstages{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
-.dst{background:linear-gradient(160deg,rgba(21,28,50,.85),rgba(11,16,32,.8));border:1px solid rgba(215,182,106,.18);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;min-width:0}
-.dsth{display:flex;gap:12px;align-items:center;margin-bottom:8px}
-.dcode{flex:0 0 auto;font:400 18px var(--serif);letter-spacing:.12em;color:var(--cl);border:1px solid rgba(215,182,106,.5);border-radius:12px;padding:6px 12px;background:rgba(215,182,106,.08)}
-.dsth b{color:var(--cl);font-weight:500;overflow-wrap:anywhere}
-.drow{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-top:1px solid rgba(217,210,195,.12);font-size:13px}
-.drow>span:first-child{opacity:.75}
-.drow .v{text-align:right;min-width:0;overflow-wrap:anywhere}
-.nd{display:inline-block;font-size:12px;opacity:.65;border:1px dashed rgba(217,210,195,.4);border-radius:99px;padding:2px 11px;white-space:nowrap}
-.chip.bad{border-color:rgba(232,169,169,.5);color:var(--err)}
-.dst .mini{margin-top:12px;align-self:flex-start}
-.dtasks{display:grid;gap:10px}
-.dtask{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1px solid rgba(215,182,106,.18);border-radius:14px;padding:11px 14px;background:rgba(11,16,32,.35);font-size:14px}
-.dtask.w{border-color:rgba(232,169,169,.45)}
-.dtask.dim{opacity:.72;border-style:dashed}
-.dtask .tx{flex:1 1 220px;min-width:0;overflow-wrap:anywhere}
-.dtask .tx small{display:block;opacity:.7;font-size:12px}
-.dupd{font-size:12px;opacity:.65}
-@media(max-width:560px){.dacct{align-items:flex-start;text-align:left}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
 </style>
 </head>
@@ -220,13 +151,13 @@ table.vt{width:100%;border-collapse:collapse;font-size:14px;min-width:520px}
   <section class="view" id="vApp">
     <div class="center" style="margin-bottom:18px"><div class="no">ADMIN</div><h2 style="font-size:clamp(26px,5vw,38px)">จัดการข้อมูลกิจกรรม</h2></div>
     <div class="strip" id="vstrip"></div>
-    <div class="tabs" role="tablist" aria-label="เมนูหลัก">
-      <button type="button" role="tab" id="tabK" aria-selected="false" aria-controls="pK">ระบบจัดการกระทง</button>
-      <button type="button" role="tab" id="tabS" aria-selected="false" aria-controls="pS">จัดการข้อมูลนักเรียน</button>
-      <button type="button" role="tab" id="tabR" aria-selected="true" aria-controls="pR">ROYAL CONTEST</button>
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" id="tabK" aria-selected="true" aria-controls="pK">กระทงและคำอธิษฐาน</button>
+      <button type="button" role="tab" id="tabS" aria-selected="false" aria-controls="pS">นำเข้ารหัสนักเรียน</button>
+      <button type="button" role="tab" id="tabC" aria-selected="false" aria-controls="pC">ROYAL CONTEST</button>
     </div>
 
-    <div id="pK" role="tabpanel" aria-labelledby="tabK" hidden>
+    <div id="pK" role="tabpanel" aria-labelledby="tabK">
       <div class="panel wide">
         <div class="bar">
           <input id="kq" type="search" placeholder="ค้นหาชื่อ / คำอธิษฐาน / รหัสกระทง" maxlength="100" autocomplete="off" aria-label="ค้นหากระทง">
@@ -238,6 +169,23 @@ table.vt{width:100%;border-collapse:collapse;font-size:14px;min-width:520px}
           <button class="mini" id="kprev" type="button">← ก่อนหน้า</button><span id="kpg"></span><button class="mini" id="knext" type="button">ถัดไป →</button>
         </div>
         <div class="msg" id="kmsg" role="alert"></div>
+      </div>
+    </div>
+
+    <div id="pC" role="tabpanel" aria-labelledby="tabC" hidden>
+      <div class="panel wide">
+        <div class="bar">
+          <select id="ccat" aria-label="กรองตามประเภท" style="flex:0 1 200px;width:auto"></select>
+          <button class="btn" id="cadd" type="button" style="padding:9px 22px">＋ เพิ่มผู้เข้าประกวด</button>
+          <button class="mini" id="creload" type="button">↻ รีเฟรช</button>
+        </div>
+        <div class="sub" id="cinfo" style="margin-bottom:12px"></div>
+        <div class="cgrid" id="clist"></div>
+        <details id="cdel" style="margin-top:20px" hidden>
+          <summary class="sub" id="cdelsum" style="cursor:pointer"></summary>
+          <div class="cgrid" id="cdlist" style="margin-top:12px"></div>
+        </details>
+        <div class="msg" id="cmsg" role="alert"></div>
       </div>
     </div>
 
@@ -264,68 +212,6 @@ table.vt{width:100%;border-collapse:collapse;font-size:14px;min-width:520px}
         <div class="res" id="ires" hidden></div>
       </div>
     </div>
-    <div id="pR" role="tabpanel" aria-labelledby="tabR">
-      <nav class="subnav" role="tablist" aria-label="เมนูย่อย ROYAL CONTEST">
-        <span class="subhd">ROYAL CONTEST</span>
-        <button type="button" role="tab" id="subD" aria-selected="true" aria-controls="pD">Dashboard</button>
-        <button type="button" role="tab" id="subC" aria-selected="false" aria-controls="pC">จัดการผู้เข้าประกวด</button>
-        <!-- เมนูที่ยังไม่มีระบบ: เตรียมโครงสร้างไว้ (ปิดการกด) — เมื่อพร้อมให้ลบ disabled/data-soon, เพิ่มแผง #p… และเพิ่มรหัสใน tab() (ดูตัวอย่างแผง #pV) -->
-        <button type="button" role="tab" id="subV" aria-selected="false" aria-controls="pV">จัดการคะแนนโหวต</button>
-        <button type="button" role="tab" id="subA" data-soon disabled aria-disabled="true">จัดการผลและรางวัล <em>เร็ว ๆ นี้</em></button>
-        <button type="button" role="tab" id="subP" data-soon disabled aria-disabled="true">เผยแพร่ผล <em>เร็ว ๆ นี้</em></button>
-      </nav>
-    <div id="pD" role="tabpanel" aria-labelledby="subD">
-      <div class="panel wide">
-        <div class="dhead">
-          <div><div class="no">ROYAL CONTEST ADMIN</div><h3>Dashboard</h3><p class="sub">ภาพรวมการประกวด KDS Royal Contest ทั้ง 3 เวที</p></div>
-          <div class="dacct"><span class="no">ผู้ดูแลระบบ</span><b id="dwho"></b><span class="chip on">ผ่านการตรวจสิทธิ์ทีมงานแล้ว</span></div>
-        </div>
-        <div class="dsec"><h3>ภาพรวมการประกวด</h3><span><span class="dupd" id="dupd"></span> <button class="mini" id="dreload" type="button">↻ รีเฟรช</button></span></div>
-        <div class="dov" id="dov"></div>
-        <div class="dsec"><h3>สถานะแต่ละเวที</h3></div>
-        <div class="dstages" id="dstages"></div>
-        <div class="dsec"><h3>งานที่ต้องดำเนินการ</h3></div>
-        <div class="dtasks" id="dtasks"></div>
-        <div class="msg" id="dmsg" role="alert"></div>
-      </div>
-    </div>
-
-    <div id="pC" role="tabpanel" aria-labelledby="subC" hidden>
-      <div class="panel wide">
-        <div class="bar">
-          <select id="ccat" aria-label="กรองตามประเภท" style="flex:0 1 200px;width:auto"></select>
-          <button class="btn" id="cadd" type="button" style="padding:9px 22px">＋ เพิ่มผู้เข้าประกวด</button>
-          <button class="mini" id="creload" type="button">↻ รีเฟรช</button>
-        </div>
-        <div class="sub" id="cinfo" style="margin-bottom:12px"></div>
-        <div class="cgrid" id="clist"></div>
-        <details id="cdel" style="margin-top:20px" hidden>
-          <summary class="sub" id="cdelsum" style="cursor:pointer"></summary>
-          <div class="cgrid" id="cdlist" style="margin-top:12px"></div>
-        </details>
-        <div class="msg" id="cmsg" role="alert"></div>
-      </div>
-    </div>
-
-    <div id="pV" role="tabpanel" aria-labelledby="subV" hidden>
-      <div class="panel wide">
-        <div class="dhead">
-          <div><div class="no">ROYAL CONTEST ADMIN</div><h3>จัดการคะแนนโหวต</h3><p class="sub">ตรวจสอบคะแนนโหวตบนเว็บไซต์ของผู้เข้าประกวดทั้ง 3 เวที (ดูอย่างเดียว)</p></div>
-          <div class="dacct"><span class="dupd" id="vtUpd"></span><button class="mini" id="vtReload" type="button">↻ รีเฟรช</button></div>
-        </div>
-        <div class="dtask" id="vtStat" style="margin-top:14px"></div>
-        <div class="dsec"><h3>ภาพรวม</h3></div>
-        <div class="dov" id="vtOv"></div>
-        <div class="dsec"><h3>เลือกเวที</h3></div>
-        <div class="vsel" id="vtSel" role="group" aria-label="เลือกเวที"></div>
-        <div id="vtTable" style="margin-top:14px"></div>
-        <p class="help" style="margin-top:16px">คะแนนในหน้านี้คือคะแนนโหวตบนเว็บไซต์เท่านั้น ไม่เกี่ยวกับรางวัล “ขวัญใจมหาชน” ที่ทีมงานพิจารณาจากยอดแชร์ภายนอก · หน้านี้ใช้ตรวจสอบคะแนนเท่านั้น ไม่ใช่การประกาศผลหรือยืนยันผู้ชนะ</p>
-        <div class="msg" id="vtMsg" role="alert"></div>
-      </div>
-    </div>
-
-    </div>
-
   </section>
 </main>
 
@@ -395,7 +281,7 @@ async function authPost(path,body,token){
 function adopt(j,email){S={access_token:j.access_token,refresh_token:j.refresh_token,expires_at:j.expires_at||Math.floor(Date.now()/1000)+(j.expires_in||3600),email:(j.user&&j.user.email)||email||(S&&S.email)||''};saveS()}
 function refreshOnce(){if(!refreshing)refreshing=(async()=>{try{if(!S)throw new Error('session_expired');const r=await authPost('/auth/v1/token?grant_type=refresh_token',{refresh_token:S.refresh_token});if(!r.ok||!r.j||!r.j.access_token)throw new Error('session_expired');adopt(r.j)}finally{refreshing=null}})();return refreshing}
 async function signOut(){const t=S&&S.access_token;S=null;saveS();clearApp();if(t){try{await authPost('/auth/v1/logout?scope=local',{},t)}catch(e){}}}
-function clearApp(){['#klist','#sstats','#vstrip','#ires','#clist','#cdlist','#dov','#dstages','#dtasks','#vtOv','#vtSel','#vtTable','#vtStat'].forEach(s=>$(s).innerHTML='');$('#ires').hidden=true;$('#icodes').value='';$('#kq').value='';$('#iprev').textContent='ยังไม่มีรหัสให้ตรวจ';$('#iimp').disabled=true;$('#ifile').value='';C.items=[];C.cat='';$('#ccat').value='';$('#cdel').hidden=true;D.items=[];D.cfg=null;VT.items=[];VT.cfg=null;VT.k='nn';$('#vtMsg').textContent='';$('#vtUpd').textContent='';$('#dwho').textContent='';$('#dupd').textContent='';$('#dmsg').textContent='';if($('#dC').open)$('#dC').close()}
+function clearApp(){['#klist','#sstats','#vstrip','#ires','#clist','#cdlist'].forEach(s=>$(s).innerHTML='');$('#ires').hidden=true;$('#icodes').value='';$('#kq').value='';$('#iprev').textContent='ยังไม่มีรหัสให้ตรวจ';$('#iimp').disabled=true;$('#ifile').value='';C.items=[];C.cat='';$('#ccat').value='';$('#cdel').hidden=true;if($('#dC').open)$('#dC').close()}
 
 /* ---------- RPC (แนบ JWT ของผู้ใช้; publishable key อยู่ใน apikey) ---------- */
 async function rpc(name,args,retry=true){
@@ -451,22 +337,20 @@ async function enter(){
     $('#checkMsg').innerHTML=esc(netMsg(e))+'<br><button class="mini" id="retry" type="button" style="margin-top:10px">ลองใหม่</button>';
     $('#retry').onclick=enter;return}
   if(ok!==true){await signOut();show('vDenied');return}      // ล็อกอินแล้วแต่ไม่ใช่แอดมิน: ไม่โหลดข้อมูลใด ๆ
-  show('vApp');tab('D');loadStrip();loadK(true)}
+  show('vApp');tab('K');loadStrip();loadK(true)}
 
 /* ---------- แถบสถานะโหวต + สวิตช์เปิด/ปิดโหวต ----------
    อ่านสถานะจาก get_contest_config (ฐานข้อมูล) · สั่งเปิด/ปิดผ่าน admin_set_voting_open (ตรวจ is_contest_admin ในฐานข้อมูล)
-   ตัวบังคับจริงคือ cast_vote เดิม ซึ่งตรวจ contest_settings.voting_open ทุกครั้งที่มีการโหวต · สวิตช์เดียวใช้กับทั้ง 3 เวที */
+   ตัวบังคับจริงคือ cast_vote เดิม ซึ่งตรวจ contest_settings.voting_open ทุกครั้งที่มีการโหวต · สวิตช์เดียวใช้กับทุกเวทีที่เปิดโหวต (NN, TK) · เวที NT ปิดโหวตด้วย trigger ใน contest_category_voting */
 let VO=null;
-function paintStrip(c){
-  VO=!!c&&c.voting_open===true;
-  $('#vstrip').innerHTML=`<span class="vlabel">ระบบโหวต</span><span class="vbadge ${VO?'on':'off'}" role="status"><i aria-hidden="true"></i>${VO?'เปิดรับโหวต':'ปิดรับโหวต'}</span><button class="mini" id="vtog" type="button">${VO?'ปิดรับโหวต':'เปิดรับโหวต'}</button>`}
 async function loadStrip(){
-  try{paintStrip(await rpc('get_contest_config',{}))}
+  try{const c=await rpc('get_contest_config',{});VO=!!c&&c.voting_open===true;
+    $('#vstrip').innerHTML=`<span>ระบบโหวต: <b>${VO?'เปิดรับโหวต':'ปิดรับโหวต'}</b></span><span>ใช้ PIN: <b>${c&&c.require_pin?'ใช่':'ไม่'}</b></span><button class="mini" id="vtog" type="button">${VO?'ปิดรับโหวต':'เปิดรับโหวต'}</button>`}
   catch(e){VO=null;$('#vstrip').innerHTML=''}}
 $('#vstrip').addEventListener('click',async e=>{
   const b=e.target.closest('#vtog');if(!b||VO===null)return;const want=!VO;
   const yes=await ask(want?'เปิดรับโหวต?':'ปิดรับโหวต?',
-    want?'<p>นักเรียนที่ยืนยันรหัสแล้วจะโหวตได้ทันที (หนึ่งรหัสต่อหนึ่งเวที) สวิตช์นี้ใช้กับ <b>ทั้ง 3 เวที</b></p>'
+    want?'<p>นักเรียนที่ยืนยันรหัสแล้วจะโหวตได้ทันที (หนึ่งรหัสต่อหนึ่งเวที) สวิตช์นี้ใช้กับ <b>เวทีที่เปิดโหวต (นางนพมาศ และเทพบุตรโกศา)</b> — เวทีนางนพมาศจำแลงยกเลิกการโหวตแล้ว</p>'
         :'<p>ทุกเวทีจะ<b>หยุดรับโหวตทันที</b> คะแนนที่โหวตไปแล้วยังอยู่ครบ และเปิดใหม่ได้ภายหลัง</p>',
     want?'เปิดรับโหวต':'ปิดรับโหวต');
   if(!yes)return;b.disabled=true;
@@ -481,14 +365,8 @@ $('#vstrip').addEventListener('click',async e=>{
   finally{b.disabled=false}});
 
 /* ---------- tabs ---------- */
-/* เมนูหลัก: K (กระทง) · S (นักเรียน) · R (ROYAL CONTEST)  |  เมนูย่อยของ R: D (Dashboard) · C (จัดการผู้เข้าประกวด) · V (จัดการคะแนนโหวต)
-   tab('D') / tab('C') เลือกเมนูย่อยและเปิดหมวด R ให้อัตโนมัติ */
-function tab(k){
-  const main=(k==='D'||k==='C'||k==='V'||k==='R')?'R':k,sub=k==='R'?'D':(main==='R'?k:null);
-  ['K','S','R'].forEach(x=>{$('#tab'+x).setAttribute('aria-selected',x===main);$('#p'+x).hidden=x!==main});
-  if(main==='R')['D','C','V'].forEach(x=>{$('#sub'+x).setAttribute('aria-selected',x===sub);$('#p'+x).hidden=x!==sub});
-  if(sub==='D')loadD();if(k==='S')loadStats();if(sub==='C')loadC();if(sub==='V')loadVT()}
-$('#tabK').onclick=()=>tab('K');$('#tabS').onclick=()=>tab('S');$('#tabR').onclick=()=>tab('R');$('#subD').onclick=()=>tab('D');$('#subC').onclick=()=>tab('C');$('#subV').onclick=()=>tab('V');
+function tab(k){['K','S','C'].forEach(x=>{$('#tab'+x).setAttribute('aria-selected',x===k);$('#p'+x).hidden=x!==k});if(k==='S')loadStats();if(k==='C')loadC()}
+$('#tabK').onclick=()=>tab('K');$('#tabS').onclick=()=>tab('S');$('#tabC').onclick=()=>tab('C');
 
 /* ---------- กระทง ---------- */
 const K={page:0,size:25,q:'',matched:0,total:0,items:[],busy:false};
@@ -524,7 +402,7 @@ $('#klist').addEventListener('click',async e=>{
 /* ---------- นำเข้ารหัสนักเรียน ---------- */
 async function loadStats(){
   try{const j=await adm('admin_students_summary',{});if(!j||j.ok!==true)return;
-    $('#sstats').innerHTML=[['ทั้งหมด',j.total],['ใช้งานได้',j.active],['ปิดใช้งาน',j.inactive],['เคยโหวต',j.voted]].map(([l,n])=>`<div class="stat"><b>${nf(n)}</b><span>${l}</span></div>`).join('')}
+    $('#sstats').innerHTML=[['ทั้งหมด',j.total],['ใช้งานได้',j.active],['ปิดใช้งาน',j.inactive],['ตั้ง PIN แล้ว',j.with_pin],['เคยโหวต',j.voted]].map(([l,n])=>`<div class="stat"><b>${nf(n)}</b><span>${l}</span></div>`).join('')}
   catch(e){onFail(e)}}
 const HEAD=new Set(['student_code','studentcode','student code','รหัสนักเรียน','รหัส']);
 const okCode=c=>{const n=[...c].length;return n>=3&&n<=32&&!/[\s\x00-\x1f\x7f]/.test(c)};
@@ -687,100 +565,6 @@ $('#pC').addEventListener('click',async e=>{
     const yes=await ask('ลบผู้เข้าประกวดนี้?',`<p style="margin-bottom:8px">จะ<b>ซ่อนจากทุกหน้าและหยุดรับโหวต</b> แต่ข้อมูลและคะแนนเดิม (${nf(c.votes)} โหวต) ยังเก็บไว้ในฐานข้อมูล กู้คืนได้จากรายการ “ที่ลบแล้ว”</p><div class="kr"><b>${esc(c.name)}</b><div class="sub">${esc(CAT[c.category]||c.category)} · หมายเลข ${esc(c.number)}</div></div>`,'ลบ',true);
     if(!yes)return;t.disabled=true;return cAct(()=>adm('admin_delete_contestant',{p_id:c.id}),'ลบแล้ว (กู้คืนได้)')}
   if(t.dataset.restore!==undefined){t.disabled=true;return cAct(()=>adm('admin_restore_contestant',{p_id:c.id}),'กู้คืนแล้ว — กลับมาเป็นฉบับร่าง กด “เผยแพร่” เมื่อพร้อม')}});
-
-/* ---------- DASHBOARD (อ่านอย่างเดียว) ----------
-   ข้อมูลทั้งหมดมาจากระบบจริง: get_contest_config (สถานะโหวต) + admin_list_contestants (ผู้เข้าประกวด/จำนวนโหวตจากตาราง votes)
-   หน้านี้ไม่เขียนข้อมูล ไม่เปิด-ปิดโหวต ไม่แตะฐานข้อมูล · ส่วนที่ฐานข้อมูลยังไม่มีฟิลด์รองรับ (ตรวจสอบผล / เผยแพร่ผล) แสดงว่า "ยังไม่มีข้อมูล" */
-const STG=[{k:'nn',code:'NN',th:'นางนพมาศ'},{k:'nt',code:'NT',th:'นางนพมาศจำแลง'},{k:'tk',code:'TK',th:'เทพบุตรโกศา'}];
-const D={busy:false,items:[],cfg:null};
-const ND='<span class="nd">ยังไม่มีข้อมูล</span>';
-const dvote=o=>o===null?ND:`<span class="chip${o?' on':' bad'}">${o?'เปิดรับโหวต':'ปิดรับโหวต'}</span>`;
-async function loadD(){
-  if(D.busy)return;D.busy=true;const msg=$('#dmsg');msg.textContent='';$('#dwho').textContent=S?S.email:'';
-  try{
-    const [cfg,j]=await Promise.all([rpc('get_contest_config',{}).catch(e=>{if(e&&e.message==='session_expired')throw e;return null}),adm('admin_list_contestants',{})]);
-    if(!j||j.ok!==true){msg.textContent='โหลดข้อมูลไม่สำเร็จ';return}
-    D.cfg=cfg&&typeof cfg.voting_open==='boolean'?cfg:null;D.items=j.contestants||[];if(D.cfg)paintStrip(D.cfg);
-    $('#dupd').textContent='อัปเดต '+new Date().toLocaleTimeString('th-TH',{timeZone:'Asia/Bangkok',hour:'2-digit',minute:'2-digit'})+' น.';
-    renderD();
-  }catch(e){onFail(e,msg)}finally{D.busy=false}}
-function renderD(){
-  const act=D.items.filter(c=>!c.deleted_at),VOd=D.cfg?D.cfg.voting_open:null;
-  const st=STG.map(s=>{const l=act.filter(c=>c.category===s.k),pub=l.filter(c=>c.is_published);
-    return Object.assign({},s,{n:l.length,pub:pub.length,draft:l.length-pub.length,votes:l.reduce((a,c)=>a+(c.votes||0),0),off:pub.filter(c=>c.voting_enabled===false).length})});
-  const total=st.reduce((a,s)=>a+s.n,0),pubT=st.reduce((a,s)=>a+s.pub,0),dr=total-pubT;
-  /* ภาพรวม */
-  $('#dov').innerHTML=
-    `<div class="dstat"><span class="no">เวทีทั้งหมด</span><b>${nf(STG.length)}</b><small>${STG.map(s=>s.code).join(' · ')}</small></div>`
-   +`<div class="dstat"><span class="no">ผู้เข้าประกวด</span><b>${nf(total)}</b><small>เผยแพร่แล้ว ${nf(pubT)} · ฉบับร่าง ${nf(dr)}</small></div>`
-   +`<div class="dstat"><span class="no">สถานะการโหวต</span><b class="t">${VOd===null?'ยังไม่มีข้อมูล':VOd?'เปิดรับโหวต':'ปิดรับโหวต'}</b><small>สวิตช์เดียวใช้กับทั้ง 3 เวที</small></div>`
-   +`<div class="dstat"><span class="no">สถานะการประกาศผล</span><b class="t">ยังไม่มีข้อมูล</b><small>ระบบยังไม่มีการบันทึกสถานะประกาศผล</small></div>`;
-  /* การ์ดแต่ละเวที */
-  $('#dstages').innerHTML=st.map(s=>`<article class="dst"><div class="dsth"><span class="dcode">${esc(s.code)}</span><div style="min-width:0"><b>${esc(s.th)}</b><div class="sub" style="font-size:12px">รหัสเวที ${esc(s.code)}</div></div></div>`
-    +`<div class="drow"><span>ผู้เข้าประกวด</span><span class="v"><b style="color:var(--cl);font-weight:500">${nf(s.n)}</b> คน${s.draft?` <span class="sub" style="font-size:12px">(ฉบับร่าง ${nf(s.draft)})</span>`:''}</span></div>`
-    +`<div class="drow"><span>สถานะการโหวต</span><span class="v">${dvote(VOd)}</span></div>`
-    +`<div class="drow"><span>คะแนนโหวตรวม</span><span class="v">${nf(s.votes)} โหวต</span></div>`
-    +`<div class="drow"><span>การตรวจสอบผล</span><span class="v">${ND}</span></div>`
-    +`<div class="drow"><span>การเผยแพร่ผล</span><span class="v">${ND}</span></div>`
-    +`<button class="mini" type="button" data-dgo="${esc(s.k)}">จัดการผู้เข้าประกวด →</button></article>`).join('');
-  /* งานที่ต้องดำเนินการ: สร้างจากข้อมูลจริงเท่านั้น */
-  const T=[];
-  if(VOd===null)T.push({w:1,t:'อ่านสถานะระบบโหวตไม่ได้',s:'ลองกดรีเฟรช หากยังไม่ได้ให้ตรวจการเชื่อมต่อ'});
-  st.forEach(s=>{
-    if(!s.pub)T.push({w:VOd===true,t:`เวที ${s.code} (${s.th}) ยังไม่มีผู้เข้าประกวดที่เผยแพร่`,s:VOd===true?'ระบบโหวตเปิดอยู่ แต่เวทีนี้ยังไม่มีผู้เข้าประกวดให้โหวต':(s.draft?`มีฉบับร่าง ${nf(s.draft)} คนรอเผยแพร่`:'ยังไม่มีผู้เข้าประกวดในเวทีนี้'),go:s.k});
-    else if(s.draft)T.push({t:`เวที ${s.code} มีฉบับร่างรอเผยแพร่ ${nf(s.draft)} คน`,s:'ฉบับร่างจะยังไม่แสดงบนหน้าเว็บและโหวตไม่ได้',go:s.k});
-    if(s.off)T.push({t:`เวที ${s.code} ปิดโหวตรายคนอยู่ ${nf(s.off)} คน`,s:'ผู้เข้าประกวดที่เผยแพร่แล้วแต่ถูกปิดการโหวตเฉพาะราย',go:s.k})});
-  $('#dtasks').innerHTML=T.map(x=>`<div class="dtask${x.w?' w':''}"><div class="tx">${esc(x.t)}${x.s?`<small>${esc(x.s)}</small>`:''}</div>${x.go?`<button class="mini" type="button" data-dgo="${esc(x.go)}">ไปจัดการ</button>`:''}</div>`).join('')
-    +(T.length?'':'<div class="dtask"><div class="tx">ไม่มีงานค้างจากข้อมูลที่ระบบมีอยู่ตอนนี้</div></div>')
-    +'<div class="dtask dim"><div class="tx">รอตรวจสอบคะแนน · รอยืนยันผล · รอเผยแพร่ผล<small>ยังไม่มีระบบรองรับ จึงยังไม่มีรายการให้แสดง (จะแสดงที่นี่เมื่อมีข้อมูลในระบบ)</small></div>'+ND+'</div>'}
-$('#dreload').onclick=()=>loadD();
-$('#pD').addEventListener('click',e=>{const b=e.target.closest('[data-dgo]');if(!b)return;C.cat=b.dataset.dgo;$('#ccat').value=C.cat;tab('C')});
-
-/* ---------- ROYAL CONTEST > จัดการคะแนนโหวต (ดูอย่างเดียว) ----------
-   อ่านอย่างเดียว: get_contest_config (สถานะเปิด/ปิดโหวตกลาง) + admin_list_contestants (จำนวนโหวตต่อคนจากตาราง votes)
-   ไม่มีการเขียน/แก้/ลบคะแนน ไม่มีสวิตช์เปิด-ปิดโหวตในหน้านี้ · ใช้ STG จากส่วน Dashboard */
-const VT={busy:false,items:[],cfg:null,k:'nn',loaded:false};
-const pct=(v,t)=>(v/t*100).toLocaleString('th-TH',{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
-async function loadVT(){
-  if(VT.busy)return;VT.busy=true;const msg=$('#vtMsg');msg.textContent='';
-  try{
-    const [cfg,j]=await Promise.all([rpc('get_contest_config',{}).catch(e=>{if(e&&e.message==='session_expired')throw e;return null}),adm('admin_list_contestants',{})]);
-    if(!j||j.ok!==true){msg.textContent='โหลดข้อมูลไม่สำเร็จ';return}
-    VT.cfg=cfg&&typeof cfg.voting_open==='boolean'?cfg:null;VT.items=j.contestants||[];VT.loaded=true;if(VT.cfg)paintStrip(VT.cfg);
-    $('#vtUpd').textContent='อัปเดต '+new Date().toLocaleTimeString('th-TH',{timeZone:'Asia/Bangkok',hour:'2-digit',minute:'2-digit'})+' น.';
-    renderVT();
-  }catch(e){onFail(e,msg)}finally{VT.busy=false}}
-function renderVT(){
-  const act=VT.items.filter(c=>!c.deleted_at),gone=VT.items.filter(c=>c.deleted_at&&(c.votes||0)>0);
-  const per=STG.map(s=>{const l=act.filter(c=>c.category===s.k);return Object.assign({},s,{n:l.length,t:l.reduce((a,c)=>a+(c.votes||0),0)})});
-  const total=per.reduce((a,s)=>a+s.t,0),cnt=per.reduce((a,s)=>a+s.n,0),VOd=VT.cfg?VT.cfg.voting_open:null;
-  $('#vtStat').className='dtask'+(VOd===true?'':' dim');
-  $('#vtStat').innerHTML=`<div class="tx">สถานะรับโหวต: ${VOd===null?'<span class="nd">ยังไม่มีข้อมูล</span>':`<span class="chip${VOd?' on':' bad'}">${VOd?'เปิดรับโหวต':'ปิดรับโหวต'}</span>`}<small>เป็นสถานะกลางที่ใช้ร่วมกันทั้ง 3 เวที (ไม่แยกรายเวที) · เปิด/ปิดได้จากปุ่มที่แถบสถานะโหวตด้านบน</small></div>`;
-  $('#vtOv').innerHTML=
-    `<div class="dstat"><span class="no">จำนวนเวที</span><b>${nf(STG.length)}</b><small>${STG.map(s=>s.code).join(' · ')}</small></div>`
-   +`<div class="dstat"><span class="no">ผู้เข้าประกวด</span><b>${nf(cnt)}</b><small>${per.map(s=>s.code+' '+nf(s.n)).join(' · ')}</small></div>`
-   +`<div class="dstat"><span class="no">คะแนนโหวตรวม</span><b>${nf(total)}</b><small>${per.map(s=>s.code+' '+nf(s.t)).join(' · ')}</small></div>`;
-  $('#vtSel').innerHTML=per.map(s=>`<button type="button" data-vk="${esc(s.k)}" aria-pressed="${s.k===VT.k}"><b>${esc(s.code)}</b><span>${esc(s.th)}</span><small>${nf(s.n)} คน · ${nf(s.t)} โหวต</small></button>`).join('');
-  const st=per.find(s=>s.k===VT.k)||per[0],list=act.filter(c=>c.category===st.k).map(c=>({c,v:c.votes||0}))
-    .sort((a,b)=>b.v-a.v||(a.c.number-b.c.number)||(a.c.id-b.c.id));
-  let h=`<div class="sub" style="margin-bottom:10px"><b style="color:var(--cl);font-weight:500">${esc(st.code)} — ${esc(st.th)}</b> · ผู้เข้าประกวด ${nf(st.n)} คน · คะแนนรวม ${nf(st.t)} โหวต</div>`;
-  if(!list.length)h+='<div class="empty">ยังไม่มีผู้เข้าประกวดในเวทีนี้</div>';
-  else{
-    const tot=st.t,rows=list.map(({c,v})=>{
-      const rank=1+list.filter(x=>x.v>v).length,tie=tot>0&&list.filter(x=>x.v===v).length>1;
-      return`<tr><td class="rk">${tot?rank:'–'}${tie?' <span class="chip">เสมอ</span>':''}</td><td>${esc(c.number)}</td>`
-        +`<td class="nm"><b>${esc(c.name)}</b>${c.is_published?'':' <span class="chip">ฉบับร่าง</span>'}${c.class_name?`<span class="sm">${esc(c.class_name)}</span>`:''}</td>`
-        +`<td class="hm">${c.class_name?esc(c.class_name):'<span class="sub">–</span>'}</td>`
-        +`<td class="n"><b style="color:var(--cl);font-weight:500">${nf(v)}</b></td>`
-        +`<td class="n">${tot?`${pct(v,tot)}<div class="pbar" role="img" aria-label="${pct(v,tot)}"><i style="width:${(v/tot*100).toFixed(1)}%"></i></div>`:'<span class="sub">–</span>'}</td></tr>`}).join('');
-    if(!tot)h+='<div class="res" style="margin:0 0 12px">ยังไม่มีคะแนนโหวตในเวทีนี้ จึงยังไม่จัดอันดับและไม่คำนวณสัดส่วน</div>';
-    else if(list.some(x=>list.filter(y=>y.v===x.v).length>1))h+='<div class="res" style="margin:0 0 12px">มีผู้เข้าประกวดที่คะแนนเท่ากัน — แสดงเป็นอันดับเดียวกันพร้อมป้าย “เสมอ” ระบบไม่ตัดสินอันดับแทนทีมงาน (ลำดับแถวในกลุ่มที่เสมอเรียงตามหมายเลขเพื่อการแสดงผลเท่านั้น)</div>';
-    h+=`<div class="vtw"><table class="vt"><thead><tr><th>อันดับ</th><th>หมายเลข</th><th>ผู้เข้าประกวด</th><th class="hm">ห้องเรียน</th><th class="n">คะแนนโหวต</th><th class="n">สัดส่วน</th></tr></thead><tbody>${rows}</tbody></table></div>`;
-    if(list.some(x=>!x.c.is_published))h+='<p class="help" style="margin-top:8px">รวมผู้เข้าประกวดที่ยังเป็นฉบับร่าง (ยังไม่เผยแพร่) ที่มีคะแนนอยู่ในฐานข้อมูล</p>'}
-  if(gone.length)h+=`<p class="help" style="margin-top:8px">ไม่รวมผู้เข้าประกวดที่ถูกลบ ${nf(gone.length)} คน (คะแนนเดิมรวม ${nf(gone.reduce((a,c)=>a+(c.votes||0),0))} โหวต เก็บไว้ในฐานข้อมูล กู้คืนได้ที่เมนูจัดการผู้เข้าประกวด)</p>`;
-  $('#vtTable').innerHTML=h}
-$('#vtSel').addEventListener('click',e=>{const b=e.target.closest('[data-vk]');if(!b)return;VT.k=b.dataset.vk;renderVT()});
-$('#vtReload').onclick=()=>loadVT();
 
 /* ---------- เริ่มต้น ---------- */
 (async function boot(){
