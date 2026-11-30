@@ -153,7 +153,7 @@ input[type=checkbox]{width:auto;accent-color:var(--gold)}
     <div class="strip" id="vstrip"></div>
     <div class="tabs" role="tablist">
       <button type="button" role="tab" id="tabK" aria-selected="true" aria-controls="pK">กระทงและคำอธิษฐาน</button>
-      <button type="button" role="tab" id="tabS" aria-selected="false" aria-controls="pS">นำเข้ารหัสนักเรียน</button>
+      <button type="button" role="tab" id="tabS" aria-selected="false" aria-controls="pS">นำเข้ารายชื่อผู้โหวต</button>
       <button type="button" role="tab" id="tabC" aria-selected="false" aria-controls="pC">ROYAL CONTEST</button>
     </div>
 
@@ -191,21 +191,21 @@ input[type=checkbox]{width:auto;accent-color:var(--gold)}
 
     <div id="pS" role="tabpanel" aria-labelledby="tabS" hidden>
       <div class="panel wide">
-        <h3 style="font-size:20px">นักเรียนในระบบ</h3>
+        <h3 style="font-size:20px">รายชื่อผู้มีสิทธิ์โหวต</h3>
         <div class="stats" id="sstats"></div>
-        <h3 style="font-size:20px;margin-top:22px">นำเข้ารหัสนักเรียน</h3>
+        <h3 style="font-size:20px;margin-top:22px">นำเข้ารายชื่อผู้มีสิทธิ์โหวต</h3>
         <ul class="help" style="margin-top:6px">
-          <li>หนึ่งรหัสต่อหนึ่งบรรทัด (ถ้าเป็นไฟล์ CSV จะใช้คอลัมน์แรกเท่านั้น)</li>
-          <li>ระบบแปลงเป็นตัวพิมพ์ใหญ่ให้อัตโนมัติ · ความยาว 3–32 ตัวอักษร · ห้ามมีช่องว่างในรหัส</li>
-          <li>เพิ่มเฉพาะรหัสใหม่ — รหัสที่มีอยู่แล้วจะไม่ถูกแก้ไข และ <b>การนำเข้าไม่เปิดระบบโหวต</b></li>
+          <li>หนึ่งชื่อต่อหนึ่งบรรทัด ในรูปแบบ <b>ชื่อ นามสกุล</b> คั่นด้วยช่องว่าง (ไฟล์ CSV ใช้คอลัมน์แรกเป็นชื่อ-นามสกุลเท่านั้น)</li>
+          <li>ตอนตรวจชื่อ ระบบไม่สนใจช่องว่างซ้ำและคำนำหน้า (นาย/นาง/นางสาว/ด.ช./ด.ญ.) · ความยาว 3–120 ตัวอักษร · ต้องมีทั้งชื่อและนามสกุล</li>
+          <li>เพิ่มเฉพาะชื่อใหม่ — ชื่อที่มีอยู่แล้วจะไม่ถูกแก้ไข และ <b>การนำเข้าไม่เปิดระบบโหวต</b></li>
         </ul>
         <label for="ifile">เลือกไฟล์ .csv / .txt (ไม่บังคับ)</label>
         <input id="ifile" type="file" accept=".csv,.txt,text/csv,text/plain">
-        <label for="icodes">หรือวางรหัสนักเรียนที่นี่</label>
-        <textarea id="icodes" spellcheck="false" autocomplete="off" autocapitalize="characters" placeholder="KDS69001&#10;KDS69002&#10;KDS69003"></textarea>
-        <div class="res" id="iprev" aria-live="polite">ยังไม่มีรหัสให้ตรวจ</div>
+        <label for="icodes">หรือวางรายชื่อ (ชื่อ นามสกุล) ที่นี่</label>
+        <textarea id="icodes" spellcheck="false" autocomplete="off" placeholder="สมชาย ใจดี&#10;สมหญิง รักเรียน&#10;วิชัย ตั้งใจ"></textarea>
+        <div class="res" id="iprev" aria-live="polite">ยังไม่มีรายชื่อให้ตรวจ</div>
         <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
-          <button class="btn" id="iimp" type="button" disabled>นำเข้ารหัสนักเรียน</button>
+          <button class="btn" id="iimp" type="button" disabled>นำเข้ารายชื่อ</button>
           <button class="btn ghost" id="iclear" type="button">ล้าง</button>
         </div>
         <div class="msg" id="imsg" role="alert"></div>
@@ -281,7 +281,7 @@ async function authPost(path,body,token){
 function adopt(j,email){S={access_token:j.access_token,refresh_token:j.refresh_token,expires_at:j.expires_at||Math.floor(Date.now()/1000)+(j.expires_in||3600),email:(j.user&&j.user.email)||email||(S&&S.email)||''};saveS()}
 function refreshOnce(){if(!refreshing)refreshing=(async()=>{try{if(!S)throw new Error('session_expired');const r=await authPost('/auth/v1/token?grant_type=refresh_token',{refresh_token:S.refresh_token});if(!r.ok||!r.j||!r.j.access_token)throw new Error('session_expired');adopt(r.j)}finally{refreshing=null}})();return refreshing}
 async function signOut(){const t=S&&S.access_token;S=null;saveS();clearApp();if(t){try{await authPost('/auth/v1/logout?scope=local',{},t)}catch(e){}}}
-function clearApp(){['#klist','#sstats','#vstrip','#ires','#clist','#cdlist'].forEach(s=>$(s).innerHTML='');$('#ires').hidden=true;$('#icodes').value='';$('#kq').value='';$('#iprev').textContent='ยังไม่มีรหัสให้ตรวจ';$('#iimp').disabled=true;$('#ifile').value='';C.items=[];C.cat='';$('#ccat').value='';$('#cdel').hidden=true;if($('#dC').open)$('#dC').close()}
+function clearApp(){['#klist','#sstats','#vstrip','#ires','#clist','#cdlist'].forEach(s=>$(s).innerHTML='');$('#ires').hidden=true;$('#icodes').value='';$('#kq').value='';$('#iprev').textContent='ยังไม่มีรายชื่อให้ตรวจ';$('#iimp').disabled=true;$('#ifile').value='';C.items=[];C.cat='';$('#ccat').value='';$('#cdel').hidden=true;if($('#dC').open)$('#dC').close()}
 
 /* ---------- RPC (แนบ JWT ของผู้ใช้; publishable key อยู่ใน apikey) ---------- */
 async function rpc(name,args,retry=true){
@@ -345,12 +345,12 @@ async function enter(){
 let VO=null;
 async function loadStrip(){
   try{const c=await rpc('get_contest_config',{});VO=!!c&&c.voting_open===true;
-    $('#vstrip').innerHTML=`<span>ระบบโหวต: <b>${VO?'เปิดรับโหวต':'ปิดรับโหวต'}</b></span><span>ใช้ PIN: <b>${c&&c.require_pin?'ใช่':'ไม่'}</b></span><button class="mini" id="vtog" type="button">${VO?'ปิดรับโหวต':'เปิดรับโหวต'}</button>`}
+    $('#vstrip').innerHTML=`<span>ระบบโหวต: <b>${VO?'เปิดรับโหวต':'ปิดรับโหวต'}</b></span><span>ยืนยันสิทธิ์: <b>ชื่อ-นามสกุล</b></span><button class="mini" id="vtog" type="button">${VO?'ปิดรับโหวต':'เปิดรับโหวต'}</button>`}
   catch(e){VO=null;$('#vstrip').innerHTML=''}}
 $('#vstrip').addEventListener('click',async e=>{
   const b=e.target.closest('#vtog');if(!b||VO===null)return;const want=!VO;
   const yes=await ask(want?'เปิดรับโหวต?':'ปิดรับโหวต?',
-    want?'<p>นักเรียนที่ยืนยันรหัสแล้วจะโหวตได้ทันที (หนึ่งรหัสต่อหนึ่งเวที) สวิตช์นี้ใช้กับ <b>เวทีที่เปิดโหวต (นางนพมาศ และเทพบุตรโกศา)</b> — เวทีนางนพมาศจำแลงยกเลิกการโหวตแล้ว</p>'
+    want?'<p>ผู้ที่ยืนยันชื่อ-นามสกุลแล้วจะโหวตได้ทันที (หนึ่งชื่อต่อหนึ่งเวที) สวิตช์นี้ใช้กับ <b>เวทีที่เปิดโหวต (นางนพมาศ และเทพบุตรโกศา)</b> — เวทีนางนพมาศจำแลงยกเลิกการโหวตแล้ว</p>'
         :'<p>ทุกเวทีจะ<b>หยุดรับโหวตทันที</b> คะแนนที่โหวตไปแล้วยังอยู่ครบ และเปิดใหม่ได้ภายหลัง</p>',
     want?'เปิดรับโหวต':'ปิดรับโหวต');
   if(!yes)return;b.disabled=true;
@@ -399,29 +399,32 @@ $('#klist').addEventListener('click',async e=>{
     else{toast(j&&j.error==='not_found'?'ไม่พบกระทงนี้แล้ว (อาจถูกลบไปก่อนหน้า)':'ลบไม่สำเร็จ');loadK()}}
   catch(err){onFail(err)}finally{b.disabled=false}});
 
-/* ---------- นำเข้ารหัสนักเรียน ---------- */
+/* ---------- นำเข้ารายชื่อผู้มีสิทธิ์โหวต (ชื่อ-นามสกุล) ---------- */
 async function loadStats(){
-  try{const j=await adm('admin_students_summary',{});if(!j||j.ok!==true)return;
-    $('#sstats').innerHTML=[['ทั้งหมด',j.total],['ใช้งานได้',j.active],['ปิดใช้งาน',j.inactive],['ตั้ง PIN แล้ว',j.with_pin],['เคยโหวต',j.voted]].map(([l,n])=>`<div class="stat"><b>${nf(n)}</b><span>${l}</span></div>`).join('')}
+  try{const j=await adm('admin_voter_roster_summary',{});if(!j||j.ok!==true)return;
+    $('#sstats').innerHTML=[['ทั้งหมด',j.total],['ใช้งานได้',j.active],['ปิดใช้งาน',j.inactive],['เคยโหวต',j.voted]].map(([l,n])=>`<div class="stat"><b>${nf(n)}</b><span>${l}</span></div>`).join('')}
   catch(e){onFail(e)}}
-const HEAD=new Set(['student_code','studentcode','student code','รหัสนักเรียน','รหัส']);
-const okCode=c=>{const n=[...c].length;return n>=3&&n<=32&&!/[\s\x00-\x1f\x7f]/.test(c)};
+const HEAD=new Set(['full_name','fullname','full name','name','ชื่อ','ชื่อ-นามสกุล','ชื่อ นามสกุล','ชื่อนามสกุล']);
+const nkey=n=>n.normalize('NFC').replace(/[\u200b-\u200d\u2060\ufeff]/g,'').replace(/[\u00a0\u3000\s]+/g,' ').trim().toLowerCase().replace(/^(นางสาว|นาย|นาง|น\.ส|นส|ด\.ช|ด\.ญ|เด็กชาย|เด็กหญิง|mrs|mr|ms|miss)(\.|\s+)\s*/,'');
+const okName=(n,k)=>{const L=[...n].length;return L>=3&&L<=120&&[...k].length>=3&&/^\S+ \S+/.test(k)};
 function analyze(txt){
   const lines=String(txt).replace(/^\uFEFF/,'').split(/\r?\n/);const seen=new Set(),valid=[],bad=[];let total=0,first=true,badN=0;
   for(const ln of lines){
-    let c=ln.split(/[,;\t]/)[0].trim().replace(/^["']+|["']+$/g,'').trim();if(!c)continue;
+    const cols=ln.split(/[,;\t]/);
+    const c=(cols[0]||'').trim().replace(/^["']+|["']+$/g,'').replace(/\s+/g,' ').trim();if(!c)continue;
     if(first){first=false;if(HEAD.has(c.toLowerCase()))continue}
-    total++;c=c.toUpperCase();
-    if(!okCode(c)){badN++;if(bad.length<200)bad.push(c);continue}
-    if(!seen.has(c)){seen.add(c);valid.push(c)}}
+    const code=(cols[1]||'').trim().replace(/^["']+|["']+$/g,'').trim().toUpperCase();
+    total++;const k=nkey(c);
+    if(!okName(c,k)){badN++;if(bad.length<200)bad.push(c);continue}
+    if(!seen.has(k)){seen.add(k);valid.push({name:c,code:code||null})}}
   return{total,valid,bad,badN,dup:total-badN-valid.length}}
 let AN={valid:[],bad:[]};
 function prev(){
   AN=analyze($('#icodes').value);const n=AN.valid.length;
-  if(!AN.total){$('#iprev').textContent='ยังไม่มีรหัสให้ตรวจ';$('#iimp').disabled=true;return}
-  $('#iprev').innerHTML=`พบรหัสทั้งหมด <b>${nf(AN.total)}</b> บรรทัด · รหัสที่ใช้ได้ (ไม่ซ้ำ) <b>${nf(n)}</b> รหัส`+(AN.dup>0?` · ซ้ำกันเอง ${nf(AN.dup)}`:'')
-    +(AN.badN?`<div class="warn" style="margin-top:6px">รูปแบบไม่ถูกต้อง ${nf(AN.badN)} รายการ จะไม่ถูกนำเข้า เช่น: ${AN.bad.slice(0,5).map(x=>esc([...x].slice(0,40).join(''))).join(' , ')}</div>`:'');
-  $('#iimp').disabled=n===0||n>20000;if(n>20000)$('#imsg').textContent='นำเข้าได้ครั้งละไม่เกิน 20,000 รหัส'}
+  if(!AN.total){$('#iprev').textContent='ยังไม่มีรายชื่อให้ตรวจ';$('#iimp').disabled=true;return}
+  $('#iprev').innerHTML=`พบรายชื่อทั้งหมด <b>${nf(AN.total)}</b> บรรทัด · ชื่อที่ใช้ได้ (ไม่ซ้ำ) <b>${nf(n)}</b> ชื่อ`+(AN.dup>0?` · ซ้ำกันเอง ${nf(AN.dup)}`:'')
+    +(AN.badN?`<div class="warn" style="margin-top:6px">รูปแบบไม่ถูกต้อง (ต้องมีชื่อและนามสกุล) ${nf(AN.badN)} รายการ จะไม่ถูกนำเข้า เช่น: ${AN.bad.slice(0,5).map(x=>esc([...x].slice(0,40).join(''))).join(' , ')}</div>`:'');
+  $('#iimp').disabled=n===0;if(n>20000)$('#imsg').textContent='รายชื่อมีจำนวนมาก ระบบจะทยอยนำเข้าให้อัตโนมัติ'}
 $('#icodes').addEventListener('input',()=>{$('#imsg').textContent='';prev()});
 $('#ifile').addEventListener('change',async e=>{
   const f=e.target.files&&e.target.files[0];if(!f)return;$('#imsg').textContent='';
@@ -430,20 +433,20 @@ $('#ifile').addEventListener('change',async e=>{
 $('#iclear').onclick=()=>{$('#icodes').value='';$('#ifile').value='';$('#imsg').textContent='';$('#ires').hidden=true;prev()};
 $('#iimp').onclick=async()=>{
   const list=AN.valid.slice();if(!list.length)return;const msg=$('#imsg');msg.textContent='';
-  const yes=await ask('นำเข้ารหัสนักเรียน?',`<p>จะนำเข้า <b>${nf(list.length)}</b> รหัส (เพิ่มเฉพาะรหัสใหม่ ไม่แก้รหัสที่มีอยู่)</p><p style="margin-top:8px;opacity:.8">การนำเข้า <b>ไม่เปิดระบบโหวต</b></p>`,'นำเข้า');
+  const yes=await ask('นำเข้ารายชื่อผู้โหวต?',`<p>จะนำเข้า <b>${nf(list.length)}</b> ชื่อ (เพิ่มเฉพาะชื่อใหม่ ไม่แก้ชื่อที่มีอยู่)</p><p style="margin-top:8px;opacity:.8">การนำเข้า <b>ไม่เปิดระบบโหวต</b></p>`,'นำเข้า');
   if(!yes)return;
   const b=$('#iimp');b.disabled=true;const agg={inserted:0,already:0,invalid:0,sample:[]};let sent=0;
   try{
-    for(let i=0;i<list.length;i+=500){
-      const part=list.slice(i,i+500);msg.className='msg ok';msg.textContent=`กำลังนำเข้า… ${nf(sent)} / ${nf(list.length)}`;
-      const j=await adm('admin_import_students',{p_codes:part});
+    for(let i=0;i<list.length;i+=2000){
+      const part=list.slice(i,i+2000);msg.className='msg ok';msg.textContent=`กำลังนำเข้า… ${nf(sent)} / ${nf(list.length)}`;
+      const j=await adm('admin_import_voter_roster',{p_names:part});
       if(!j||j.ok!==true)throw new Error(j&&j.error?('นำเข้าไม่สำเร็จ ('+j.error+')'):'นำเข้าไม่สำเร็จ');
       agg.inserted+=j.inserted;agg.already+=j.already_exist;agg.invalid+=j.invalid_count;if(j.invalid_sample)agg.sample.push(...j.invalid_sample);sent+=part.length}
     msg.className='msg ok';msg.textContent='นำเข้าเสร็จสิ้น';
     const r=$('#ires');r.hidden=false;
-    r.innerHTML=`<b>ผลการนำเข้า</b><br>เพิ่มใหม่ <b>${nf(agg.inserted)}</b> รหัส · มีอยู่แล้ว (ไม่แก้ไข) ${nf(agg.already)}`+(agg.invalid?`<br><span class="warn">ฐานข้อมูลปฏิเสธรูปแบบ ${nf(agg.invalid)} รหัส</span>`:'')+(AN.badN?`<br><span class="warn">ข้ามเพราะรูปแบบไม่ถูกต้อง ${nf(AN.badN)} รายการ</span>`:'');
+    r.innerHTML=`<b>ผลการนำเข้า</b><br>เพิ่มใหม่ <b>${nf(agg.inserted)}</b> ชื่อ · มีอยู่แล้ว (ไม่แก้ไข) ${nf(agg.already)}`+(agg.invalid?`<br><span class="warn">ฐานข้อมูลปฏิเสธรูปแบบ ${nf(agg.invalid)} ชื่อ</span>`:'')+(AN.badN?`<br><span class="warn">ข้ามเพราะรูปแบบไม่ถูกต้อง ${nf(AN.badN)} รายการ</span>`:'');
     $('#icodes').value='';$('#ifile').value='';prev();loadStats();
-  }catch(e){msg.className='msg';if(e&&e.handled)return;if(e&&e.message==='session_expired'){onFail(e);return}msg.textContent=(e instanceof TypeError?netMsg(e):e.message)+(sent?` — นำเข้าไปแล้ว ${nf(sent)} รหัสก่อนหน้านี้ (ทำซ้ำได้อย่างปลอดภัย)`:'')}
+  }catch(e){msg.className='msg';if(e&&e.handled)return;if(e&&e.message==='session_expired'){onFail(e);return}msg.textContent=(e instanceof TypeError?netMsg(e):e.message)+(sent?` — นำเข้าไปแล้ว ${nf(sent)} ชื่อก่อนหน้านี้ (ทำซ้ำได้อย่างปลอดภัย)`:'')}
   finally{b.disabled=!AN.valid.length}};
 
 /* ---------- ROYAL CONTEST (ผู้เข้าประกวด) ----------
