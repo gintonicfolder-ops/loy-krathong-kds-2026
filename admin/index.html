@@ -438,7 +438,7 @@ $('#iimp').onclick=async()=>{
   const b=$('#iimp');b.disabled=true;const agg={inserted:0,already:0,invalid:0,sample:[]};let sent=0;
   try{
     for(let i=0;i<list.length;i+=2000){
-      const part=list.slice(i,i+2000);msg.className='msg ok';msg.textContent=`กำลังนำเข้า… ${nf(sent)} / ${nf(list.length)}`;
+      const part=list.slice(i,i+2000).map(x=>x.name);msg.className='msg ok';msg.textContent=`กำลังนำเข้า… ${nf(sent)} / ${nf(list.length)}`;
       const j=await adm('admin_import_voter_roster',{p_names:part});
       if(!j||j.ok!==true)throw new Error(j&&j.error?('นำเข้าไม่สำเร็จ ('+j.error+')'):'นำเข้าไม่สำเร็จ');
       agg.inserted+=j.inserted;agg.already+=j.already_exist;agg.invalid+=j.invalid_count;if(j.invalid_sample)agg.sample.push(...j.invalid_sample);sent+=part.length}
