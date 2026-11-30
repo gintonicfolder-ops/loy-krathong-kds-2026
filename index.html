@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Loy Krathong KDS 2026</title>
-<meta name="description" content="Loy Krathong KDS 2026 ลอยกระทงโกศาออนไลน์ ฝากคำอธิษฐานไว้กับสายน้ำ และร่วมโหวต KDS ROYAL CONTEST">
+<meta name="description" content="Loy Krathong KDS 2026 ลอยกระทงโกศาออนไลน์ ฝากคำอธิษฐานไว้กับสายน้ำ และร่วมโหวต KDS การประกวด">
 <meta name="theme-color" content="#0B1020">
 <meta name="application-name" content="Loy Krathong KDS 2026">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Loy Krathong KDS 2026">
 <meta property="og:title" content="Loy Krathong KDS 2026">
-<meta property="og:description" content="ลอยกระทงโกศาออนไลน์ ฝากคำอธิษฐานไว้กับสายน้ำ และร่วมโหวต KDS ROYAL CONTEST">
+<meta property="og:description" content="ลอยกระทงโกศาออนไลน์ ฝากคำอธิษฐานไว้กับสายน้ำ และร่วมโหวต KDS การประกวด">
 <meta property="og:locale" content="th_TH">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Loy Krathong KDS 2026">
@@ -282,7 +282,7 @@ body[data-th=day] .lp{filter:brightness(1.35)}
 
 
 <section class="view" id="contest"><div class="wrap">
- <div class="hero"><div class="no">KDS</div><h2>ROYAL CONTEST</h2><div class="no">Loy Krathong KDS 2026</div><p class="sub tag">A Celebration of Grace, Character &amp; Expression</p><ol class="vsteps"><li><b>1</b>ยืนยันชื่อ-นามสกุล</li><li><b>2</b>เลือกเวที</li><li><b>3</b>กดโหวต</li></ol></div>
+ <div class="hero"><div class="no">KDS</div><h2>การประกวด</h2><div class="no">Loy Krathong KDS 2026</div><ol class="vsteps"><li><b>1</b>ยืนยันชื่อ-นามสกุล</li><li><b>2</b>เลือกเวที</li><li><b>3</b>กดโหวต</li></ol></div>
  <div class="panel vbar" id="vbar" aria-live="polite"></div>
  <div class="cats" id="cats"></div>
  <h3 id="gt"></h3>
@@ -524,7 +524,7 @@ function vbar(){const el=$('#vbar');
  const closed=!V.cfg.voting_open,N=CATS.length;
  if(V.me){const n=CATS.filter(c=>V.mine[c.id]).length;
   el.innerHTML=`${pill()}<div class="who">ผู้โหวต <b>${esc(V.me.name)}</b> · โหวตแล้ว ${n}/${N} เวที</div><div class="bar"><i style="width:${n/N*100}%"></i></div><div class="tiles" style="grid-template-columns:repeat(${N},1fr)">${CATS.map(c=>`<span class="tile${V.mine[c.id]?' on':''}"><b>${c.th}</b><em>${V.mine[c.id]?'✓ โหวตแล้ว':'ยังไม่ได้โหวต'}</em></span>`).join('')}</div>${closed?'<small class="note">ขณะนี้ปิดรับโหวต ยังดูคะแนนได้ด้านล่าง</small>':n===N?'<small class="note">คุณโหวตครบทั้ง '+N+' เวทีแล้ว ไม่สามารถโหวตเพิ่มได้ แต่ยังดูคะแนนได้ด้านล่าง</small>':''}<div style="margin-top:12px"><button class="btn ghost" id="vout" type="button" style="padding:8px 22px">ออกจากระบบ</button></div>`;return}
- el.innerHTML=`${pill()}<div class="who"><b>โหวต ROYAL CONTEST</b><br><span style="opacity:.75;font-size:13px">ใช้ชื่อ-นามสกุล 1 ชื่อ โหวตได้ครบทั้ง ${CATS.length} เวที เวทีละ 1 คน</span></div><div class="row"><div><label for="vname">ชื่อ-นามสกุล</label><input id="vname" autocomplete="off" spellcheck="false" maxlength="120" placeholder="ชื่อ นามสกุล" value="${esc(V.draft.name)}"></div><button class="btn" id="vgo" type="button"${V.busy?' disabled':''}>${V.busy?'กำลังตรวจสอบ…':'ยืนยันสิทธิ์'}</button></div>${closed?'<small class="note">ขณะนี้ปิดรับโหวต ยังดูคะแนนได้ด้านล่าง</small>':''}<div class="msg" id="vbm">${esc(V.barMsg)}</div>`}
+ el.innerHTML=`${pill()}<div class="who"><b>โหวต การประกวด</b><br><span style="opacity:.75;font-size:13px">ใช้ชื่อ-นามสกุล 1 ชื่อ โหวตได้ครบทั้ง ${CATS.length} เวที เวทีละ 1 คน</span></div><div class="row"><div><label for="vname">ชื่อ-นามสกุล</label><input id="vname" autocomplete="off" spellcheck="false" maxlength="120" placeholder="ชื่อ นามสกุล" value="${esc(V.draft.name)}"></div><button class="btn" id="vgo" type="button"${V.busy?' disabled':''}>${V.busy?'กำลังตรวจสอบ…':'ยืนยันสิทธิ์'}</button></div>${closed?'<small class="note">ขณะนี้ปิดรับโหวต ยังดูคะแนนได้ด้านล่าง</small>':''}<div class="msg" id="vbm">${esc(V.barMsg)}</div>`}
 let _sig='';
 function paint(force){const s=JSON.stringify([VOTE_READY,V.cfg,V.me&&V.me.name,V.mine,V.busy,V.barMsg,V.offline&&!V.cfg,CON]);
  if(force||s!==_sig){_sig=s;vbar();renderCats();gallery()}
@@ -586,7 +586,7 @@ const scoreFoot=()=>`<small style="opacity:.55">คะแนนจากฐา�
 function pc(){const n=scoreNote();$('#pc').innerHTML=n?`<small style="opacity:.7">${n}</small>`:CATS.map(c=>scoreGroup(c.id)).join('')+scoreFoot()}
 function cs(){const n=scoreNote();$('#cscore').innerHTML=n?`<small style="opacity:.7">${n}</small>`:scoreGroup(selCat)+scoreFoot()}
 /* ---------- navigation (2 main experiences) ---------- */
-const NAV=[['river','ลอยกระทงโกศา'],['contest','KDS ROYAL CONTEST']];let cur='river';
+const NAV=[['river','ลอยกระทงโกศา'],['contest','KDS การประกวด']];let cur='river';
 NAV.forEach(([k,l])=>['#links','#menu'].forEach(c=>{const b=document.createElement('button');b.textContent=l;b.dataset.go=k;$(c).append(b)}));
 function go(v){cur=v;closeWish();document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id===v));document.querySelectorAll('[data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===v));$('#menu').classList.remove('on');$('#bur').textContent='☰';$('main').scrollTop=0;setAudio(v)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
