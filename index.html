@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Loy Krathong KDS 2026</title>
-<meta name="description" content="Loy Krathong KDS 2026 ลอยกระทงโกศาออนไลน์ ฝากคำอธิษฐานไว้กับสายน้ำ และร่วมโหวต KDS การประกวด">
+<meta name="description" content="Loy Krathong KDS 2026 ลอยกระทงโกศาออนไลน์ ฝากคำอธิษฐานไว้กับสายน้ำ และร่วมโหวต KDS ROYAL CONTEST">
 <meta name="theme-color" content="#0B1020">
 <meta name="application-name" content="Loy Krathong KDS 2026">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Loy Krathong KDS 2026">
 <meta property="og:title" content="Loy Krathong KDS 2026">
-<meta property="og:description" content="ลอยกระทงโกศาออนไลน์ ฝากคำอธิษฐานไว้กับสายน้ำ และร่วมโหวต KDS การประกวด">
+<meta property="og:description" content="ลอยกระทงโกศาออนไลน์ ฝากคำอธิษฐานไว้กับสายน้ำ และร่วมโหวต KDS ROYAL CONTEST">
 <meta property="og:locale" content="th_TH">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Loy Krathong KDS 2026">
@@ -274,15 +274,15 @@ body[data-th=day] .lp{filter:brightness(1.35)}
 </section>
 
 <section class="view on" id="river"><div class="wrap">
- <div class="hd"><div class="no">Loy Krathong KDS 2026</div><h2>ลอยกระทงโกศา</h2><p class="sub">ฝากคำอธิษฐานไว้กับสายน้ำ<br><span class="serif" style="letter-spacing:.2em;opacity:.7;font-size:14px">KDS LOY KRATHONG · A NIGHT OF WISHES &amp; LIGHT</span></p></div>
- <div id="cnt"><b id="cn"></b><span>กระทงที่ลอยแล้ว</span></div><div id="kst" role="status" aria-live="polite" style="text-align:center;font-size:13px;opacity:.75;min-height:1.3em;margin:6px 0"></div><div class="scene"><div class="far"></div><div class="mist"></div><div class="water"><canvas id="wc"></canvas></div><div class="bridge" id="bridge"></div><div id="envl"></div><div class="lane" id="lane"></div></div>
- <div class="pier"><div id="cap"></div><div class="cta"><button class="btn" id="openK">สร้างกระทงของคุณ</button></div></div>
+ <div class="hd"><div class="no">Loy Krathong KDS 2026</div><h2>ลอยกระทงกับโกศาดิลก</h2><p class="sub">ฝากคำอธิษฐานไว้กับสายน้ำ<br><span class="serif" style="letter-spacing:.2em;opacity:.7;font-size:14px">KDS LOY KRATHONG · A NIGHT OF WISHES &amp; LIGHT</span></p></div>
+ <div id="cnt"><b id="cn"></b><span>กระทงที่ลอยแล้ว</span></div><div class="cta"><button class="btn" id="openK">สร้างกระทงของคุณ</button></div><div id="kst" role="status" aria-live="polite" style="text-align:center;font-size:13px;opacity:.75;min-height:1.3em;margin:6px 0"></div><div class="scene"><div class="far"></div><div class="mist"></div><div class="water"><canvas id="wc"></canvas></div><div class="bridge" id="bridge"></div><div id="envl"></div><div class="lane" id="lane"></div></div>
+ <div class="pier"><div id="cap"></div></div>
 </div></section>
 
 
 
 <section class="view" id="contest"><div class="wrap">
- <div class="hero"><div class="no">KDS</div><h2>การประกวด</h2><div class="no">Loy Krathong KDS 2026</div><ol class="vsteps"><li><b>1</b>ยืนยันชื่อ-นามสกุล</li><li><b>2</b>เลือกเวที</li><li><b>3</b>กดโหวต</li></ol></div>
+ <div class="hero"><div class="no">KDS</div><h2>การประกวด</h2><div class="no">Loy Krathong KDS 2026</div><p class="sub tag">A Celebration of Grace, Character &amp; Expression</p><ol class="vsteps"><li><b>1</b>ยืนยันชื่อ-นามสกุล</li><li><b>2</b>เลือกเวที</li><li><b>3</b>กดโหวต</li></ol></div>
  <div class="panel vbar" id="vbar" aria-live="polite"></div>
  <div class="cats" id="cats"></div>
  <h3 id="gt"></h3>
@@ -505,7 +505,7 @@ function gallery(){
 $('#cats').onclick=e=>{const b=e.target.closest('[data-c]');if(b){selCat=b.dataset.c;gallery();$('#gt').scrollIntoView({behavior:'smooth'})}};
 const safeUrl=u=>{try{const x=new URL(String(u||'').trim());return /^https?:$/.test(x.protocol)?x.href:''}catch(e){return ''}};
 $('#grid').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const p=CON.find(x=>x.id==b.dataset.p);
- $('#pbody').innerHTML=`<button class="x" onclick="dP.close()" aria-label="ปิด">×</button><div class="pd"><div class="port" style="overflow:hidden">${portIn(p)}</div><div class="no">NO. ${String(p.no).padStart(2,'0')} · ${CATS.find(c=>c.id===p.cat).en}</div><h3 style="font-size:30px">${esc(p.name)}${p.nick?` <small style="opacity:.7">(${esc(p.nick)})</small>`:''}</h3><p>${esc(p.cls)}</p>${p.bio?`<p>${esc(p.bio)}</p>`:''}${p.insp?`<p><span style="color:var(--gold)">Inspiration</span><br>${esc(p.insp)}</p>`:''}${p.extra?`<p>${esc(p.extra)}</p>`:''}${p.introText?`<p style="white-space:pre-line"><span style="color:var(--gold)">คำแนะนำตัว</span><br>${esc(p.introText)}</p>`:''}${safeUrl(p.introUrl)?`<p><a href="${esc(safeUrl(p.introUrl))}" target="_blank" rel="noopener noreferrer" style="color:var(--gold)">ดูโพสต์แนะนำตัวต้นฉบับ ↗</a></p>`:''}</div><div class="pfoot"><div class="vhint" id="vhint"></div><button class="btn vote-btn" id="vbtn" type="button"></button><div id="vmsg" class="vmsg" role="status"></div></div>`;V.open=p;V.confirm=0;dP.showModal();voteBtn()};
+ $('#pbody').innerHTML=`<button class="x" onclick="dP.close()" aria-label="ปิด">×</button><div class="pd"><div class="port" style="overflow:hidden">${portIn(p)}</div><div class="no">NO. ${String(p.no).padStart(2,'0')} · ${CATS.find(c=>c.id===p.cat).en}</div><h3 style="font-size:30px">${esc(p.name)}${p.nick?` <small style="opacity:.7">(${esc(p.nick)})</small>`:''}</h3><p>${esc(p.cls)}</p>${p.bio?`<p>${esc(p.bio)}</p>`:''}${p.insp?`<p><span style="color:var(--gold)">Inspiration</span><br>${esc(p.insp)}</p>`:''}${p.extra?`<p>${esc(p.extra)}</p>`:''}${p.introText?`<p style="white-space:pre-line"><span style="color:var(--gold)">คำแนะนำตัว</span><br>${esc(p.introText)}</p>`:''}${safeUrl(p.introUrl)?`<p><a href="${esc(safeUrl(p.introUrl))}" target="_blank" rel="noopener noreferrer" style="color:var(--gold)">ดูโพสต์แนะนำตัวต้นฉบับ ↗</a></p>`:''}<div class="soon"><button class="btn ghost" disabled>Score — soon</button><button class="btn ghost" disabled>Support — soon</button></div></div><div class="pfoot"><div class="vhint" id="vhint"></div><button class="btn vote-btn" id="vbtn" type="button"></button><div id="vmsg" class="vmsg" role="status"></div></div>`;V.open=p;V.confirm=0;dP.showModal();voteBtn()};
 function voteBtn(){const b=$('#vbtn');if(!b||!V.open)return;const p=V.open,got=V.mine[p.cat];let t='โหวตให้หมายเลขนี้',off=false,st='ready';
  if(!VOTE_READY){t='ยังไม่เปิดระบบโหวต';off=true;st='off'}
  else if(!V.cfg){t=V.offline?'เชื่อมต่อระบบโหวตไม่ได้':'กำลังเชื่อมต่อ…';off=true;st='off'}
@@ -524,7 +524,7 @@ function vbar(){const el=$('#vbar');
  const closed=!V.cfg.voting_open,N=CATS.length;
  if(V.me){const n=CATS.filter(c=>V.mine[c.id]).length;
   el.innerHTML=`${pill()}<div class="who">ผู้โหวต <b>${esc(V.me.name)}</b> · โหวตแล้ว ${n}/${N} เวที</div><div class="bar"><i style="width:${n/N*100}%"></i></div><div class="tiles" style="grid-template-columns:repeat(${N},1fr)">${CATS.map(c=>`<span class="tile${V.mine[c.id]?' on':''}"><b>${c.th}</b><em>${V.mine[c.id]?'✓ โหวตแล้ว':'ยังไม่ได้โหวต'}</em></span>`).join('')}</div>${closed?'<small class="note">ขณะนี้ปิดรับโหวต ยังดูคะแนนได้ด้านล่าง</small>':n===N?'<small class="note">คุณโหวตครบทั้ง '+N+' เวทีแล้ว ไม่สามารถโหวตเพิ่มได้ แต่ยังดูคะแนนได้ด้านล่าง</small>':''}<div style="margin-top:12px"><button class="btn ghost" id="vout" type="button" style="padding:8px 22px">ออกจากระบบ</button></div>`;return}
- el.innerHTML=`${pill()}<div class="who"><b>โหวต การประกวด</b><br><span style="opacity:.75;font-size:13px">ใช้ชื่อ-นามสกุล 1 ชื่อ โหวตได้ครบทั้ง ${CATS.length} เวที เวทีละ 1 คน</span></div><div class="row"><div><label for="vname">ชื่อ-นามสกุล</label><input id="vname" autocomplete="off" spellcheck="false" maxlength="120" placeholder="ชื่อ นามสกุล" value="${esc(V.draft.name)}"></div><button class="btn" id="vgo" type="button"${V.busy?' disabled':''}>${V.busy?'กำลังตรวจสอบ…':'ยืนยันสิทธิ์'}</button></div>${closed?'<small class="note">ขณะนี้ปิดรับโหวต ยังดูคะแนนได้ด้านล่าง</small>':''}<div class="msg" id="vbm">${esc(V.barMsg)}</div>`}
+ el.innerHTML=`${pill()}<div class="who"><b>โหวต ROYAL CONTEST</b><br><span style="opacity:.75;font-size:13px">ใช้ชื่อ-นามสกุล 1 ชื่อ โหวตได้ครบทั้ง ${CATS.length} เวที เวทีละ 1 คน</span></div><div class="row"><div><label for="vname">ชื่อ-นามสกุล</label><input id="vname" autocomplete="off" spellcheck="false" maxlength="120" placeholder="ชื่อ นามสกุล" value="${esc(V.draft.name)}"></div><button class="btn" id="vgo" type="button"${V.busy?' disabled':''}>${V.busy?'กำลังตรวจสอบ…':'ยืนยันสิทธิ์'}</button></div>${closed?'<small class="note">ขณะนี้ปิดรับโหวต ยังดูคะแนนได้ด้านล่าง</small>':''}<div class="msg" id="vbm">${esc(V.barMsg)}</div>`}
 let _sig='';
 function paint(force){const s=JSON.stringify([VOTE_READY,V.cfg,V.me&&V.me.name,V.mine,V.busy,V.barMsg,V.offline&&!V.cfg,CON]);
  if(force||s!==_sig){_sig=s;vbar();renderCats();gallery()}
@@ -586,7 +586,7 @@ const scoreFoot=()=>`<small style="opacity:.55">คะแนนจากฐา�
 function pc(){const n=scoreNote();$('#pc').innerHTML=n?`<small style="opacity:.7">${n}</small>`:CATS.map(c=>scoreGroup(c.id)).join('')+scoreFoot()}
 function cs(){const n=scoreNote();$('#cscore').innerHTML=n?`<small style="opacity:.7">${n}</small>`:scoreGroup(selCat)+scoreFoot()}
 /* ---------- navigation (2 main experiences) ---------- */
-const NAV=[['river','ลอยกระทงโกศา'],['contest','KDS การประกวด']];let cur='river';
+const NAV=[['river','ลอยกระทงกับโกศาดิลก'],['contest','การประกวด']];let cur='river';
 NAV.forEach(([k,l])=>['#links','#menu'].forEach(c=>{const b=document.createElement('button');b.textContent=l;b.dataset.go=k;$(c).append(b)}));
 function go(v){cur=v;closeWish();document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id===v));document.querySelectorAll('[data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===v));$('#menu').classList.remove('on');$('#bur').textContent='☰';$('main').scrollTop=0;setAudio(v)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
