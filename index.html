@@ -282,7 +282,7 @@ body[data-th=day] .lp{filter:brightness(1.35)}
 
 
 <section class="view" id="contest"><div class="wrap">
- <div class="hero"><div class="no">KDS</div><h2>ROYAL CONTEST</h2><div class="no">Loy Krathong KDS 2026</div><p class="sub tag">A Celebration of Grace, Character &amp; Expression</p><ol class="vsteps"><li><b>1</b>ยืนยันรหัสนักเรียน</li><li><b>2</b>เลือกเวที</li><li><b>3</b>กดโหวต</li></ol></div>
+ <div class="hero"><div class="no">KDS</div><h2>ROYAL CONTEST</h2><div class="no">Loy Krathong KDS 2026</div><p class="sub tag">A Celebration of Grace, Character &amp; Expression</p><ol class="vsteps"><li><b>1</b>ยืนยันชื่อ-นามสกุล</li><li><b>2</b>เลือกเวที</li><li><b>3</b>กดโหวต</li></ol></div>
  <div class="panel vbar" id="vbar" aria-live="polite"></div>
  <div class="cats" id="cats"></div>
  <h3 id="gt"></h3>
@@ -486,11 +486,11 @@ async function krSync(){
 krState(VOTE_READY?'loading':'noconfig');krSync();
 setInterval(()=>{if(!document.hidden)krSync()},5000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)krSync()});
-/* ---------- contest + voting (every rule is enforced in the database via Supabase RPC; see royal_contest_schema.sql) ---------- */
+/* ---------- contest + voting (every rule is enforced in the database via Supabase RPC; see voter_roster_migration.sql) ---------- */
 // Browser-side state is for display only: the server decides eligibility, duplicates and totals on every request.
 let revealed=0,_ws='';
-const V={cfg:null,tally:null,me:null,mine:{},busy:false,offline:false,barMsg:'',draft:{code:'',pin:''},open:null,confirm:0};
-const ERR={invalid_credentials:'ไม่พบรหัสนักเรียนนี้ หรือรหัสผ่านไม่ถูกต้อง',locked:'กรอกรหัสผ่านผิดหลายครั้ง กรุณาลองใหม่ใน 15 นาที',voting_closed:'ขณะนี้ปิดรับโหวต',already_voted:'คุณโหวตเวทีนี้ไปแล้ว ไม่สามารถโหวตซ้ำได้',invalid_contestant:'ผู้เข้าประกวดไม่ถูกต้อง',contestant_closed:'ผู้เข้าประกวดคนนี้ปิดรับโหวตแล้ว',category_closed:'เวทีนี้ปิดรับโหวตแล้ว'};
+const V={cfg:null,tally:null,me:null,mine:{},busy:false,offline:false,barMsg:'',draft:{name:''},open:null,confirm:0};
+const ERR={name_not_found:'ไม่พบชื่อ-นามสกุลนี้ในรายชื่อผู้มีสิทธิ์โหวต กรุณาตรวจตัวสะกดแล้วลองอีกครั้ง',invalid_name:'กรุณากรอกทั้งชื่อและนามสกุล คั่นด้วยช่องว่าง',too_many_attempts:'กรอกชื่อที่ไม่พบหลายครั้งเกินไป กรุณารอสักครู่แล้วลองใหม่',voting_closed:'ขณะนี้ปิดรับโหวต',already_voted:'คุณโหวตเวทีนี้ไปแล้ว ไม่สามารถโหวตซ้ำได้',invalid_contestant:'ผู้เข้าประกวดไม่ถูกต้อง',contestant_closed:'ผู้เข้าประกวดคนนี้ปิดรับโหวตแล้ว',category_closed:'เวทีนี้ปิดรับโหวตแล้ว'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tv=id=>(V.tally&&V.tally[id])||0,pad=n=>String(n).padStart(2,'0');
 const isCat=k=>CATS.some(c=>c.id===k),onlyCats=m=>Object.fromEntries(Object.entries(m&&typeof m==='object'?m:{}).filter(([k])=>isCat(k)));
@@ -512,10 +512,10 @@ function voteBtn(){const b=$('#vbtn');if(!b||!V.open)return;const p=V.open,got=V
  else if(!p.enabled){t='ผู้เข้าประกวดนี้ปิดรับโหวต';off=true;st='off'}
  else if(V.me&&got){t=got===p.id?'คุณโหวตหมายเลขนี้แล้ว':'คุณโหวตเวทีนี้แล้ว';off=true;st=got===p.id?'done':'off'}
  else if(!V.cfg.voting_open){t='ปิดรับโหวต';off=true;st='off'}
- else if(!V.me){t='ยืนยันรหัสนักเรียนก่อนโหวต';off=true;st='login'}
+ else if(!V.me){t='ยืนยันชื่อ-นามสกุลก่อนโหวต';off=true;st='login'}
  else if(V.busy){t='กำลังบันทึก…';off=true;st='busy'}
  else if(V.confirm===p.id){t='ยืนยันโหวต (เปลี่ยนไม่ได้)';st='confirm'}
- b.textContent=t;b.disabled=off;b.dataset.st=st;const h=$('#vhint');if(h)h.textContent=st==='login'?'ปิดหน้าต่างนี้ แล้วยืนยันรหัสนักเรียนที่ด้านบนของหน้าเวทีก่อน จึงจะโหวตได้':''}
+ b.textContent=t;b.disabled=off;b.dataset.st=st;const h=$('#vhint');if(h)h.textContent=st==='login'?'ปิดหน้าต่างนี้ แล้วยืนยันชื่อ-นามสกุลที่ด้านบนของหน้าเวทีก่อน จึงจะโหวตได้':''}
 function setVmsg(t,ok){const m=$('#vmsg');if(m){m.textContent=t;m.className='vmsg'+(ok?' ok':'')}}
 const pill=()=>{const c=V.cfg&&!V.cfg.voting_open;return`<span class="vpill${c?' off':''}"><i></i>${c?'ปิดรับโหวต':'เปิดรับโหวต'}</span>`};
 function vbar(){const el=$('#vbar');
@@ -523,10 +523,10 @@ function vbar(){const el=$('#vbar');
  if(!V.cfg){el.innerHTML=`<div class="who"><b>${V.offline?'เชื่อมต่อระบบโหวตไม่ได้':'กำลังเชื่อมต่อระบบโหวต…'}</b></div>`+(V.offline?'<button class="btn ghost" id="vretry" type="button">ลองอีกครั้ง</button>':'');return}
  const closed=!V.cfg.voting_open,N=CATS.length;
  if(V.me){const n=CATS.filter(c=>V.mine[c.id]).length;
-  el.innerHTML=`${pill()}<div class="who">รหัสนักเรียน <b>${esc(V.me.code)}</b> · โหวตแล้ว ${n}/${N} เวที</div><div class="bar"><i style="width:${n/N*100}%"></i></div><div class="tiles" style="grid-template-columns:repeat(${N},1fr)">${CATS.map(c=>`<span class="tile${V.mine[c.id]?' on':''}"><b>${c.th}</b><em>${V.mine[c.id]?'✓ โหวตแล้ว':'ยังไม่ได้โหวต'}</em></span>`).join('')}</div>${closed?'<small class="note">ขณะนี้ปิดรับโหวต ยังดูคะแนนได้ด้านล่าง</small>':n===N?'<small class="note">คุณโหวตครบทั้ง '+N+' เวทีแล้ว ไม่สามารถโหวตเพิ่มได้ แต่ยังดูคะแนนได้ด้านล่าง</small>':''}<div style="margin-top:12px"><button class="btn ghost" id="vout" type="button" style="padding:8px 22px">ออกจากระบบ</button></div>`;return}
- el.innerHTML=`${pill()}<div class="who"><b>โหวต ROYAL CONTEST</b><br><span style="opacity:.75;font-size:13px">ใช้รหัสนักเรียน 1 รหัส โหวตได้ครบทั้ง ${CATS.length} เวที เวทีละ 1 คน</span></div><div class="row"><div><label for="vcode">รหัสนักเรียน</label><input id="vcode" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="32" placeholder="รหัสนักเรียนของคุณ" value="${esc(V.draft.code)}"></div>${V.cfg.require_pin?`<div><label for="vpin">รหัสผ่าน</label><input id="vpin" type="password" autocomplete="off" maxlength="64" value="${esc(V.draft.pin)}"></div>`:''}<button class="btn" id="vgo" type="button"${V.busy?' disabled':''}>${V.busy?'กำลังตรวจสอบ…':'ยืนยันสิทธิ์'}</button></div>${closed?'<small class="note">ขณะนี้ปิดรับโหวต ยังดูคะแนนได้ด้านล่าง</small>':''}<div class="msg" id="vbm">${esc(V.barMsg)}</div>`}
+  el.innerHTML=`${pill()}<div class="who">ผู้โหวต <b>${esc(V.me.name)}</b> · โหวตแล้ว ${n}/${N} เวที</div><div class="bar"><i style="width:${n/N*100}%"></i></div><div class="tiles" style="grid-template-columns:repeat(${N},1fr)">${CATS.map(c=>`<span class="tile${V.mine[c.id]?' on':''}"><b>${c.th}</b><em>${V.mine[c.id]?'✓ โหวตแล้ว':'ยังไม่ได้โหวต'}</em></span>`).join('')}</div>${closed?'<small class="note">ขณะนี้ปิดรับโหวต ยังดูคะแนนได้ด้านล่าง</small>':n===N?'<small class="note">คุณโหวตครบทั้ง '+N+' เวทีแล้ว ไม่สามารถโหวตเพิ่มได้ แต่ยังดูคะแนนได้ด้านล่าง</small>':''}<div style="margin-top:12px"><button class="btn ghost" id="vout" type="button" style="padding:8px 22px">ออกจากระบบ</button></div>`;return}
+ el.innerHTML=`${pill()}<div class="who"><b>โหวต ROYAL CONTEST</b><br><span style="opacity:.75;font-size:13px">ใช้ชื่อ-นามสกุล 1 ชื่อ โหวตได้ครบทั้ง ${CATS.length} เวที เวทีละ 1 คน</span></div><div class="row"><div><label for="vname">ชื่อ-นามสกุล</label><input id="vname" autocomplete="off" spellcheck="false" maxlength="120" placeholder="ชื่อ นามสกุล" value="${esc(V.draft.name)}"></div><button class="btn" id="vgo" type="button"${V.busy?' disabled':''}>${V.busy?'กำลังตรวจสอบ…':'ยืนยันสิทธิ์'}</button></div>${closed?'<small class="note">ขณะนี้ปิดรับโหวต ยังดูคะแนนได้ด้านล่าง</small>':''}<div class="msg" id="vbm">${esc(V.barMsg)}</div>`}
 let _sig='';
-function paint(force){const s=JSON.stringify([VOTE_READY,V.cfg,V.me&&V.me.code,V.mine,V.busy,V.barMsg,V.offline&&!V.cfg,CON]);
+function paint(force){const s=JSON.stringify([VOTE_READY,V.cfg,V.me&&V.me.name,V.mine,V.busy,V.barMsg,V.offline&&!V.cfg,CON]);
  if(force||s!==_sig){_sig=s;vbar();renderCats();gallery()}
  pc();cs();renderWins();voteBtn()}
 async function sync(){
@@ -536,28 +536,29 @@ async function sync(){
  catch(e){V.offline=true}
  paint()}
 async function signIn(){
- const code=V.draft.code.trim().toUpperCase(),pin=V.draft.pin;
+ const name=V.draft.name.trim().replace(/\s+/g,' ');
  if(V.busy)return;
- if(!code){V.barMsg='กรอกรหัสนักเรียน';paint();return}
+ if(!name){V.barMsg='กรอกชื่อ-นามสกุล';paint();return}
+ if(!/\S\s+\S/.test(name)){V.barMsg=ERR.invalid_name;paint();return}
  V.busy=true;V.barMsg='';paint();
- try{const j=await rpc('get_my_votes',{p_student_code:code,p_pin:pin||null});
-  if(j.ok){V.me={code,pin};V.mine=onlyCats(j.votes);V.draft.pin='';V.barMsg=''}
-  else V.barMsg=ERR[j.error]||'ยืนยันรหัสไม่สำเร็จ'}
+ try{const j=await rpc('get_my_votes',{p_full_name:name});
+  if(j.ok){V.me={name:String(j.name||name),input:name};V.mine=onlyCats(j.votes);V.barMsg=''}
+  else V.barMsg=ERR[j.error]||'ยืนยันชื่อไม่สำเร็จ'}
  catch(e){V.barMsg='เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ กรุณาลองอีกครั้ง'}
  V.busy=false;paint()}
 async function doVote(p){
  if(V.busy||!V.me)return;V.busy=true;setVmsg('');voteBtn();
- try{const j=await rpc('cast_vote',{p_student_code:V.me.code,p_pin:V.me.pin||null,p_category:p.cat,p_contestant_id:p.id});
+ try{const j=await rpc('cast_vote',{p_full_name:V.me.input,p_category:p.cat,p_contestant_id:p.id});
   if(j.votes)V.mine=onlyCats(j.votes);
   if(j.ok){setVmsg('บันทึกการโหวตแล้ว ขอบคุณที่ร่วมโหวต',1);sfx('success')}
   else{setVmsg(ERR[j.error]||'บันทึกการโหวตไม่สำเร็จ',0);
-   if(j.error==='invalid_credentials'||j.error==='locked'){V.me=null;V.mine={};V.barMsg=ERR[j.error]}}}
+   if(j.error==='name_not_found'||j.error==='invalid_name'||j.error==='too_many_attempts'){V.me=null;V.mine={};V.barMsg=ERR[j.error]}}}
  catch(e){setVmsg(e&&e.message==='category_closed'?ERR.category_closed:'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ การโหวตยังไม่ถูกบันทึก กรุณาลองอีกครั้ง',0)}
  V.busy=false;V.confirm=0;await sync()}
 $('#vbar').onclick=e=>{const t=e.target.closest('button');if(!t)return;
  if(t.id==='vgo')signIn();else if(t.id==='vout'){V.me=null;V.mine={};V.barMsg='';paint()}else if(t.id==='vretry')sync()};
-$('#vbar').oninput=e=>{if(e.target.id==='vcode')V.draft.code=e.target.value;else if(e.target.id==='vpin')V.draft.pin=e.target.value};
-$('#vbar').onkeydown=e=>{if(e.key==='Enter'&&(e.target.id==='vcode'||e.target.id==='vpin'))signIn()};
+$('#vbar').oninput=e=>{if(e.target.id==='vname')V.draft.name=e.target.value};
+$('#vbar').onkeydown=e=>{if(e.key==='Enter'&&e.target.id==='vname')signIn()};
 $('#pbody').onclick=e=>{const b=e.target.closest('#vbtn');if(!b||b.disabled||!V.open)return;
  if(V.confirm!==V.open.id){V.confirm=V.open.id;setVmsg('กดอีกครั้งเพื่อยืนยัน การโหวตแล้วเปลี่ยนไม่ได้',1);voteBtn()}else doVote(V.open)};
 dP.addEventListener('close',()=>{V.open=null;V.confirm=0});
